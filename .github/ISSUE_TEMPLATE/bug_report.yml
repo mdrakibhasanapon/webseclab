@@ -1,0 +1,32 @@
+name: Bug Report
+description: Report broken labs, UI bugs, wrong quiz answers, or broken task verifiers
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear description of the bug or unexpected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Run `python server.py`
+        2. Open module / lab ...
+        3. Enter payload ...
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Running Mode
+      options:
+        - Local Python backend (python server.py)
+        - Static / Offline HTML
+        - Cloud Host (Render / Hugging Face Spaces / GitHub Pages)
+    validations:
+      required: true

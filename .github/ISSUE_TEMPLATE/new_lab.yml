@@ -1,0 +1,25 @@
+name: Propose New Lab or Study Content
+description: Suggest a new vulnerability lab, CVE case study, quiz question, or study guide improvement
+title: "[Feature / Lab]: "
+labels: ["enhancement"]
+body:
+  - type: input
+    id: topic
+    attributes:
+      label: Vulnerability / Topic Name
+      placeholder: e.g., Server-Side Template Injection (SSTI) or GraphQL IDOR
+    validations:
+      required: true
+  - type: textarea
+    id: levels
+    attributes:
+      label: Proposed Difficulty Tiers (Easy -> Hard -> Patched)
+      description: Outline how Easy, Medium/Hard bypasses, and the Patched defense should behave safely in the sandbox.
+    validations:
+      required: true
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Contribution Offer
+      options:
+        - label: I would like to submit a Pull Request for this feature!

@@ -6,6 +6,7 @@
 [![Sections](https://img.shields.io/badge/Technical%20Sections-75%20Hand--Written-success.svg)](#complete-curriculum-coverage)
 [![Quiz Bank](https://img.shields.io/badge/Quiz%20Bank-100%20Questions-orange.svg)](#key-capabilities)
 [![Live Labs](https://img.shields.io/badge/CTF%20Labs-17%20Live%20Labs-red.svg)](#key-capabilities)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![Zero Dependencies](https://img.shields.io/badge/Backend-Python%20%2B%20SQLite3-teal.svg)](#quick-start)
 
 A self-contained, zero-dependency web application security academy designed to take learners from **zero prerequisites** (HTTP, cookies, JWT, DevTools, Burp setup) through **intermediate exploitation** and **advanced auditing & architecture**, backed by **17 real SQLite, disk-sandbox, internal-HTTP, and chained CTF labs**.
@@ -89,6 +90,23 @@ python scripts/build_upgraded_curriculum.py
 | `K` / `P` | Navigate to Previous Module |
 | `M` | Toggle Current Module as Completed |
 | `Esc` | Close Modal / Search Overlay |
+
+---
+
+## Contributing
+
+Contributions are welcome! Anyone can contribute new sandboxed labs, study notes, quizzes, or bug fixes:
+
+1. Read [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
+2. Fork the repository, create a branch, and make your changes.
+3. If you add/edit tasks in `server.py`, sync client SHA-256 hashes automatically:
+   ```bash
+   python scripts/sync_tasks.py
+   ```
+4. Verify syntax, secret safety, and all 17 labs + 81 task verifiers before opening a PR:
+   ```bash
+   python scripts/verify_project.py
+   ```
 
 ---
 
