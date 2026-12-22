@@ -16,5 +16,13 @@
     "interview-prep"
   ],
   "author": "Team NullX / rahatsahriarrafi",
-  "license": "MIT"
+  "license": "MIT",
+  "homepage": "https://github.com/mdrakibhasanapon/webseclab#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mdrakibhasanapon/webseclab.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mdrakibhasanapon/webseclab/issues"
+  }
 }

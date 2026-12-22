@@ -17,7 +17,7 @@ A self-contained, zero-dependency web application security academy designed to t
 
 ### Option 1: Run Locally with Live SQLite & Sandbox Labs (Recommended)
 ```bash
-cd wahh-learning-platform
+cd webseclab
 python server.py
 ```
 Then open **http://127.0.0.1:8080** in your browser.
