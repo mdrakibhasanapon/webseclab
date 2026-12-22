@@ -9,6 +9,7 @@
 __pycache__/
 *.py[cod]
 *$py.class
+lab_sandbox/
 
 # OS artifacts
 .DS_Store

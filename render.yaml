@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: webseclab
+    runtime: python
+    plan: free
+    buildCommand: ""
+    startCommand: python -u server.py
+    healthCheckPath: /api/health
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: SANDBOX_DIR
+        value: /tmp/webseclab_sandbox
+      - key: PYTHON_VERSION
+        value: 3.12.3

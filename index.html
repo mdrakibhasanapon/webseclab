@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WAHH Security Academy - The Web Application Hacker's Handbook</title>
+  <title>WebSecLab — Interactive Web Security Labs, OWASP &amp; AppSec Academy</title>
+  <meta name="description" content="WebSecLab: Learn web application security from zero to advanced with 26 structured modules, 81 TryHackMe-style tasks across 17 hands-on labs, OWASP Top 10, CVEs, and timed exams.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/styles.css?v=12">
   <!-- Google Fonts: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,14 +21,14 @@
        ========================================================================== -->
   <header class="app-header">
     <div class="header-left">
-      <button class="menu-toggle" id="menuToggle" title="Toggle Navigation Sidebar">
+      <button class="menu-toggle" id="menuToggle" title="Toggle Navigation Sidebar" aria-label="Toggle Navigation Sidebar">
         <i data-lucide="menu"></i>
       </button>
-      <div class="logo-badge" id="logoHomeBtn" title="Return to Course Overview">
-        <div class="logo-icon">#</div>
+      <div class="logo-badge" id="logoHomeBtn" title="Return to Start Here" role="button" tabindex="0" aria-label="Return to Start Here">
+        <div class="logo-icon" aria-hidden="true">W</div>
         <div class="logo-text">
-          <h1>WAHH ACADEMY</h1>
-          <span>Web App Hacker's Handbook (2nd Ed)</span>
+          <h1>WebSecLab</h1>
+          <span>Web Security Labs &amp; AppSec Academy</span>
         </div>
       </div>
     </div>
@@ -35,39 +36,43 @@
     <div class="header-center">
       <div class="progress-pill">
         <span>Progress:</span>
-        <div class="progress-bar-wrapper">
+        <div class="progress-bar-wrapper" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="headerProgressBar">
           <div class="progress-bar-fill" id="headerProgressFill" style="width: 0%"></div>
         </div>
         <strong id="headerProgressText">0%</strong>
       </div>
       <div class="stats-badges">
+        <div class="stat-item" title="Room Tasks Solved">
+          <i data-lucide="flag" style="width: 15px; color: var(--accent-danger);"></i>
+          <span id="statFlags">0/81</span>
+        </div>
         <div class="stat-item" title="Completed Modules">
           <i data-lucide="check-circle-2" style="width: 15px; color: var(--accent);"></i>
-          <span id="statCompleted">0/23</span>
+          <span id="statCompleted">0/26</span>
         </div>
         <div class="stat-item" title="Quizzes Passed">
           <i data-lucide="award" style="width: 15px; color: var(--accent-warning);"></i>
-          <span id="statQuizzes">0/23</span>
+          <span id="statQuizzes">0/26</span>
         </div>
       </div>
     </div>
 
     <div class="header-right">
-      <button class="search-trigger-btn" id="searchTriggerBtn">
+      <button class="search-trigger-btn" id="searchTriggerBtn" aria-label="Search topics">
         <i data-lucide="search" style="width: 16px;"></i>
         <span>Search topics...</span>
         <span class="search-kbd">Ctrl K</span>
       </button>
 
-      <div class="theme-picker" title="Switch Theme">
-        <div class="theme-dot dot-cyan" data-set-theme="cyan" title="Clean White / Ocean Blue"></div>
-        <div class="theme-dot dot-emerald" data-set-theme="emerald" title="Clean White / Emerald"></div>
-        <div class="theme-dot dot-amber" data-set-theme="amber" title="Clean White / Warm Amber"></div>
-        <div class="theme-dot dot-purple" data-set-theme="purple" title="Clean White / Violet"></div>
-        <div class="theme-dot dot-dark" data-set-theme="dark" title="Dark Cybersecurity Mode" style="background: #0f172a;"></div>
+      <div class="theme-picker" title="Switch Theme" role="group" aria-label="Theme Picker">
+        <button class="theme-dot dot-cyan" data-set-theme="cyan" title="Clean White / Ocean Blue" aria-label="Ocean Blue Theme"></button>
+        <button class="theme-dot dot-emerald" data-set-theme="emerald" title="Clean White / Emerald" aria-label="Emerald Theme"></button>
+        <button class="theme-dot dot-amber" data-set-theme="amber" title="Clean White / Warm Amber" aria-label="Warm Amber Theme"></button>
+        <button class="theme-dot dot-purple" data-set-theme="purple" title="Clean White / Violet" aria-label="Violet Theme"></button>
+        <button class="theme-dot dot-dark" data-set-theme="dark" title="Dark Cybersecurity Mode" aria-label="Dark Mode" style="background: #0f172a;"></button>
       </div>
 
-      <button class="btn-icon" id="backupDataBtn" title="Backup or Restore Progress">
+      <button class="btn-icon" id="backupDataBtn" title="Backup or Restore Progress" aria-label="Backup or Restore Progress">
         <i data-lucide="hard-drive-download" style="width: 17px;"></i>
       </button>
     </div>
@@ -79,23 +84,34 @@
   <div class="app-container">
     
     <!-- Sidebar Navigation -->
-    <aside class="app-sidebar" id="appSidebar">
+    <aside class="app-sidebar" id="appSidebar" aria-label="Course Modules">
       <div class="sidebar-filters">
-        <div class="filter-pills" id="categoryFilters">
-          <button class="filter-pill active" data-category="all">All Modules</button>
-          <button class="filter-pill" data-category="Fundamentals">Fundamentals</button>
-          <button class="filter-pill" data-category="Reconnaissance">Recon</button>
-          <button class="filter-pill" data-category="Client-Side Controls">Client Controls</button>
-          <button class="filter-pill" data-category="Authentication & Sessions">Auth & Sessions</button>
-          <button class="filter-pill" data-category="Authorization">Authorization</button>
-          <button class="filter-Side Injections" data-category="Server-Side Injections">Injections</button>
-          <button class="filter-pill" data-category="Application Logic">Logic</button>
-          <button class="filter-pill" data-category="Client-Side Attacks">Client Attacks</button>
-          <button class="filter-pill" data-category="Information Disclosure">Info Leak</button>
-          <button class="filter-pill" data-category="Native Code & Architecture">Architecture</button>
-          <button class="filter-pill" data-category="Code Review & Tooling">Tooling & Code</button>
-          <button class="filter-pill" data-category="Methodology & Review">Methodology</button>
+        <div class="filter-label">Learning Track</div>
+        <div class="filter-pills" id="levelFilters" role="group" aria-label="Filter by difficulty level">
+          <button class="filter-pill level-pill active" data-level="all">All Levels</button>
+          <button class="filter-pill level-pill level-basic" data-level="Basic">Basic</button>
+          <button class="filter-pill level-pill level-intermediate" data-level="Intermediate">Intermediate</button>
+          <button class="filter-pill level-pill level-advanced" data-level="Advanced">Advanced</button>
         </div>
+
+        <label class="filter-label" for="categoryFilterSelect">Category</label>
+        <select class="sidebar-select" id="categoryFilterSelect" aria-label="Filter by category">
+          <option value="all">All Modules (26)</option>
+          <option value="Orientation">Orientation</option>
+          <option value="Fundamentals">Fundamentals</option>
+          <option value="Reconnaissance">Reconnaissance</option>
+          <option value="Client-Side Controls">Client-Side Controls</option>
+          <option value="Authentication & Sessions">Auth &amp; Sessions</option>
+          <option value="Authorization">Authorization</option>
+          <option value="Server-Side Injections">Server-Side Injections</option>
+          <option value="Application Logic">Application Logic</option>
+          <option value="Client-Side Attacks">Client-Side Attacks</option>
+          <option value="Tooling & Methodology">Automation / Intruder</option>
+          <option value="Information Disclosure">Information Disclosure</option>
+          <option value="Native Code & Architecture">Native &amp; Architecture</option>
+          <option value="Code Review & Tooling">Code Review &amp; Tooling</option>
+          <option value="Methodology & Review">Methodology, CVEs &amp; Ext</option>
+        </select>
       </div>
 
       <nav class="modules-list" id="modulesNavList">
@@ -111,9 +127,14 @@
         <div class="banner-top">
           <div class="banner-meta">
             <span class="badge-category" id="bannerCategory">Fundamentals</span>
-            <span class="read-time" id="bannerReadTime">⏱️ 20 min read</span>
+            <span class="level-badge" id="bannerLevel">Basic</span>
+            <span class="read-time" id="bannerReadTime">20 min read</span>
           </div>
           <div class="banner-actions">
+            <button class="btn-secondary" id="bannerLabBtn" style="display: none;" title="Open relevant hands-on lab">
+              <i data-lucide="flask-conical" style="width: 15px;"></i>
+              <span id="bannerLabBtnText">Open Lab</span>
+            </button>
             <button class="btn-secondary" id="bookmarkBtn" title="Bookmark this chapter">
               <i data-lucide="bookmark" style="width: 15px;"></i>
               <span id="bookmarkBtnText">Bookmark</span>
@@ -133,25 +154,30 @@
       </section>
 
       <!-- Workspace Navigation Tabs -->
-      <nav class="workspace-tabs">
-        <button class="tab-btn active" data-tab="notes">
+      <nav class="workspace-tabs" role="tablist" aria-label="Workspace Sections">
+        <button class="tab-btn active" data-tab="notes" role="tab" aria-selected="true" aria-controls="pane-notes">
           <i data-lucide="book-open" style="width: 17px;"></i>
           <span>Study Notes</span>
         </button>
-        <button class="tab-btn" data-tab="quiz">
+        <button class="tab-btn" data-tab="quiz" role="tab" aria-selected="false" aria-controls="pane-quiz">
           <i data-lucide="help-circle" style="width: 17px;"></i>
-          <span>Interactive Quiz</span>
+          <span>Quiz</span>
           <span class="tab-counter" id="quizTabCount">3</span>
         </button>
-        <button class="tab-btn" data-tab="playground">
+        <button class="tab-btn" data-tab="playground" role="tab" aria-selected="false" aria-controls="pane-playground">
           <i data-lucide="flask-conical" style="width: 17px;"></i>
-          <span>Security Playground</span>
+          <span id="labTabLabel">Live Labs</span>
+          <span class="tab-counter" id="labTabCount" style="display:none;">0/0</span>
         </button>
-        <button class="tab-btn" data-tab="mynotes">
+        <button class="tab-btn" data-tab="decoder" role="tab" aria-selected="false" aria-controls="pane-decoder">
+          <i data-lucide="terminal" style="width: 17px;"></i>
+          <span>Decoder & JWT</span>
+        </button>
+        <button class="tab-btn" data-tab="mynotes" role="tab" aria-selected="false" aria-controls="pane-mynotes">
           <i data-lucide="edit-3" style="width: 17px;"></i>
           <span>My Notes</span>
         </button>
-        <button class="tab-btn" data-tab="exam">
+        <button class="tab-btn" data-tab="exam" role="tab" aria-selected="false" aria-controls="pane-exam">
           <i data-lucide="award" style="width: 17px;"></i>
           <span>Grand Exam</span>
         </button>
@@ -161,18 +187,16 @@
       <div class="tab-content-area">
         
         <!-- Tab 1: Notes Pane -->
-        <div class="tab-pane active" id="pane-notes">
-          <div id="notesContainer">
-            <!-- Dynamically populated sections with Markdown/HTML, code snippets, takeaways -->
-          </div>
+        <div class="tab-pane active" id="pane-notes" role="tabpanel">
+          <div id="notesContainer"></div>
         </div>
 
         <!-- Tab 2: Quiz Pane -->
-        <div class="tab-pane" id="pane-quiz">
+        <div class="tab-pane" id="pane-quiz" role="tabpanel">
           <div class="quiz-header">
             <div class="quiz-header-left">
               <h3 id="quizChapterTitle">Chapter Assessment Quiz</h3>
-              <p>Test your understanding of the concepts, exploit payloads, and defensive controls.</p>
+              <p>Test your understanding of core concepts, code review flaws, exploit payloads, and defenses.</p>
             </div>
             <div class="quiz-header-right">
               <button class="btn-secondary" id="resetQuizBtn">
@@ -182,82 +206,610 @@
             </div>
           </div>
 
-          <div id="quizCardsList">
-            <!-- Dynamically populated quiz cards -->
-          </div>
+          <div id="quizCardsList"></div>
         </div>
 
-        <!-- Tab 3: Security Playground / Simulator Labs -->
-        <div class="tab-pane" id="pane-playground">
-          <div class="lab-card">
-            <h3><i data-lucide="database" style="color: var(--accent);"></i> Lab 1: SQL Injection Sandbox</h3>
-            <p>Type into the username or password fields to see how dynamic queries are constructed and how single quotes or comments manipulate the query logic.</p>
+        <!-- Tab 3: Security Playground / Live Labs -->
+        <div class="tab-pane" id="pane-playground" role="tabpanel">
+          <div class="lab-mode-banner" id="labModeBanner" role="status" aria-live="polite">
+            <div>
+              <strong id="labModeTitle">Checking local lab backend...</strong>
+              <p id="labModeDesc">Run <code>python server.py</code> to enable all 17 real SQLite, disk-sandbox &amp; local HTTP lab APIs (usable with curl / Burp Suite).</p>
+            </div>
+            <span class="lab-status-pill pill-neutral" id="labModeBadge">Detecting...</span>
+          </div>
+
+          <div class="module-labs-bar" id="moduleLabsBar" style="display:none;"></div>
+
+          <!-- Compact Room Scoreboard & Lab Picker (Individual task forms live inside each lab!) -->
+          <div class="flag-scoreboard-card" id="flagScoreboardCard">
+            <div class="flag-head" style="margin-bottom:0.6rem;">
+              <div>
+                <h3><i data-lucide="trophy" style="width: 18px; color: var(--accent-warning);"></i> Hands-On Rooms Scoreboard</h3>
+                <p>Complete every difficulty level &amp; scenario across all 17 labs to earn all <strong>6,225 pts</strong>!</p>
+              </div>
+              <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+                <div class="flag-score-pill" id="flagScorePill">0/81 Tasks • 0 pts</div>
+                <button class="btn-ghost-danger" id="resetFlagsBtn" type="button" title="Reset lab task progress only">Reset Tasks</button>
+              </div>
+            </div>
+            <div class="thm-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="roomProgressBar">
+              <div class="thm-progress-fill" id="roomProgressFill" style="width:0%"></div>
+            </div>
+            <div class="lab-focus-bar" style="border-top:none;padding-top:0.65rem;margin-top:0.25rem;">
+              <div class="flag-chips-grid" id="flagChipsGrid" style="margin-top:0;"></div>
+              <button class="btn-secondary" id="showAllLabsBtn" type="button" style="font-size:0.75rem;padding:0.25rem 0.65rem;">Show All 17 Labs</button>
+            </div>
+          </div>
+
+          <!-- Lab 1: SQL Injection -->
+          <div class="lab-card" id="lab-sqli" data-lab-id="sqli">
+            <div class="lab-card-head">
+              <h3><i data-lucide="database" style="color: var(--accent);"></i> Lab 1: SQL Injection Sandbox (SQLite Engine)</h3>
+              <div class="lab-head-badges">
+                <span class="lab-solved-badge" id="solved-badge-sqli">✓ SOLVED</span>
+                <span class="level-badge level-intermediate">Basic → Hard</span>
+              </div>
+            </div>
+            <p>Execute payloads against an isolated in-memory SQLite database (tables: <code>users</code>, <code>products</code>). Switch difficulty to practice bypassing naive filters, then switch to <strong>Patched</strong> to see parameterized queries stop every attack.</p>
             
+            <div class="lab-controls-grid">
+              <div class="lab-input-group">
+                <label for="sqliScenarioSelect">Scenario</label>
+                <select id="sqliScenarioSelect">
+                  <option value="login">Auth Bypass (users login query)</option>
+                  <option value="union">UNION Data Extraction (products lookup)</option>
+                  <option value="blind">Blind Boolean SQLi (no rows or errors returned)</option>
+                </select>
+              </div>
+              <div class="lab-input-group">
+                <label for="sqliDifficultySelect">Defense Difficulty</label>
+                <select id="sqliDifficultySelect">
+                  <option value="easy">Easy (No defense — raw concatenation)</option>
+                  <option value="medium">Medium (Strips ' OR ' &amp; '--' once)</option>
+                  <option value="hard">Hard (Strips spaces, SELECT, UNION, OR once)</option>
+                  <option value="patched">Patched (Parameterized ? query)</option>
+                </select>
+              </div>
+            </div>
+
             <div class="lab-input-group">
-              <label>Select SQL Scenario:</label>
-              <select id="sqliScenarioSelect">
-                <option value="login">Authentication Bypass (SELECT * FROM users WHERE user='...' AND pass='...')</option>
-                <option value="union">UNION-Based Data Extraction (SELECT title, desc FROM products WHERE id='...')</option>
+              <label for="sqliInput">Payload Input</label>
+              <div class="lab-input-row">
+                <input type="text" id="sqliInput" value="alice" placeholder="Enter username or SQL payload">
+                <button class="btn-primary" id="sqliRunBtn" type="button">Execute Query</button>
+              </div>
+            </div>
+
+            <div class="hint-bar">
+              <button class="hint-btn" data-hint-target="sqli-h1" type="button">Hint 1</button>
+              <button class="hint-btn" data-hint-target="sqli-h2" type="button">Hint 2</button>
+              <button class="hint-btn" data-hint-target="sqli-sol" type="button">Solution</button>
+              <div class="hint-panel" id="sqli-h1">Close the single-quote string literal and comment out the password check. In SQLite, <code>--</code> starts a line comment.</div>
+              <div class="hint-panel" id="sqli-h2">On <strong>Medium</strong>, the filter strips <code>--</code> once — send two (e.g. <code>admin'-- -- </code>) or use SQLite comments (<code>/*</code>) and lowercase <code>or</code>. On <strong>Hard</strong>, try <code>/**/</code> comments and nested keywords like <code>UNIUNIONON</code> / <code>SELSELECTECT</code>.</div>
+              <div class="hint-panel" id="sqli-sol">
+                <div class="sol-line"><span class="sol-tag">Easy Login</span> <code>admin' -- </code></div>
+                <div class="sol-line"><span class="sol-tag">Medium Login</span> <code>admin' -- -- </code></div>
+                <div class="sol-line"><span class="sol-tag">Easy UNION (3-col)</span> <code>' UNION SELECT username,password,role FROM users-- </code></div>
+                <div class="sol-line"><span class="sol-tag">Login UNION (4-col)</span> <code>' UNION SELECT id,username,password,role FROM users-- </code></div>
+                <div class="sol-line"><span class="sol-tag">Hard UNION (3-col)</span> <code>'/**/UNIUNIONON/**/SELSELECTECT/**/username,password,role/**/FROM/**/users/**/WHERE/**/1=1--</code></div>
+              </div>
+            </div>
+
+            <div class="lab-output-box" aria-live="polite">
+              <span class="lab-status-pill pill-neutral" id="sqliStatusPill">Ready</span>
+              <div class="lab-meta-line" id="sqliFilterInfo"></div>
+              <pre class="lab-pre" id="sqliOutputQuery"></pre>
+              <div id="sqliResultFeedback" class="lab-feedback"></div>
+              <div id="sqliRowsWrap"></div>
+            </div>
+            <details class="curl-details">
+              <summary>Copy cURL / Burp Request</summary>
+              <pre><button class="copy-code-btn" onclick="copySnippet(this)">Copy</button><code id="sqliCurlCmd"></code></pre>
+            </details>
+            <div class="lab-tasks-section" id="tasks-sqli"></div>
+          </div>
+
+          <!-- Lab 2: XSS Reflection & CSP -->
+          <div class="lab-card" id="lab-xss" data-lab-id="xss">
+            <div class="lab-card-head">
+              <h3><i data-lucide="code" style="color: var(--accent-secondary);"></i> Lab 2: XSS Reflection, Filter Bypass &amp; CSP</h3>
+              <div class="lab-head-badges">
+                <span class="lab-solved-badge" id="solved-badge-xss">✓ SOLVED</span>
+                <span class="level-badge level-intermediate">Basic → Hard</span>
+              </div>
+            </div>
+            <p>Test how different server-side sanitization filters and Content Security Policy (CSP) headers handle XSS payloads. Payloads are analyzed safely and never executed inside this academy page.</p>
+
+            <div class="lab-controls-grid">
+              <div class="lab-input-group">
+                <label for="xssModeSelect">Defense Mode</label>
+                <select id="xssModeSelect">
+                  <option value="none">Easy (None — completely vulnerable)</option>
+                  <option value="naive">Medium (Naive replace of &lt;script&gt; once)</option>
+                  <option value="hard">Hard (Strips first &lt;script, literal onerror/onload)</option>
+                  <option value="secure">Patched (Context-Aware Encoding + Strict CSP)</option>
+                </select>
+              </div>
+              <div class="lab-input-group">
+                <label for="xssContextSelect">Injection Context</label>
+                <select id="xssContextSelect">
+                  <option value="html">HTML Body (&lt;div&gt;INPUT&lt;/div&gt;)</option>
+                  <option value="attr">HTML Attribute (&lt;input value="INPUT"&gt;)</option>
+                  <option value="js">JS String (var user = "INPUT";)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="lab-input-group">
+              <label for="xssInput">Payload</label>
+              <div class="lab-input-row">
+                <input type="text" id="xssInput" value="Hello World" placeholder="Enter text or XSS payload">
+                <button class="btn-primary" id="xssRunBtn" type="button">Test Filter</button>
+              </div>
+            </div>
+
+            <div class="hint-bar">
+              <button class="hint-btn" data-hint-target="xss-h1" type="button">Hint 1</button>
+              <button class="hint-btn" data-hint-target="xss-sol" type="button">Solution</button>
+              <div class="hint-panel" id="xss-h1">Match your breakout to the <strong>Injection Context</strong>! In <code>attr</code>, close the double-quote first (<code>" autofocus onfocus=alert(1) x="</code>). In <code>js</code>, close the string (<code>";alert(1)//</code>).</div>
+              <div class="hint-panel" id="xss-sol">
+                <div class="sol-line"><span class="sol-tag">HTML Medium</span> <code>&lt;scr&lt;script&gt;ipt&gt;alert(1)&lt;/scr&lt;/script&gt;ipt&gt;</code></div>
+                <div class="sol-line"><span class="sol-tag">HTML Hard</span> <code>&lt;svg/onmouseover=alert(1)&gt;</code></div>
+                <div class="sol-line"><span class="sol-tag">Attr Context</span> <code>" onmouseover=alert(1) x="</code></div>
+                <div class="sol-line"><span class="sol-tag">JS Context</span> <code>";alert(1);//</code></div>
+              </div>
+            </div>
+
+            <div class="lab-output-box" aria-live="polite">
+              <span class="lab-status-pill pill-neutral" id="xssStatusPill">Filter Status</span>
+              <div class="lab-meta-line" id="xssCspHeader"></div>
+              <div class="lab-meta-line"><strong>Encoded/Filtered Output:</strong></div>
+              <pre class="lab-pre" id="xssRenderedHtml"></pre>
+              <div id="xssExecutionResult" class="lab-feedback"></div>
+              <div class="xss-sandbox-wrap">
+                <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+                  <button class="btn-secondary" id="xssSandboxBtn" type="button" style="font-size:0.75rem;padding:0.25rem 0.65rem;">Run in Isolated Browser Sandbox</button>
+                  <span id="xssSandboxStatus" style="font-size:0.78rem;color:#94a3b8;"></span>
+                </div>
+                <iframe id="xssSandboxFrame" class="xss-sandbox-frame" sandbox="allow-scripts" referrerpolicy="no-referrer" title="Isolated XSS Sandbox"></iframe>
+              </div>
+            </div>
+            <details class="curl-details">
+              <summary>Copy cURL / Burp Request</summary>
+              <pre><button class="copy-code-btn" onclick="copySnippet(this)" type="button">Copy</button><code id="xssCurlCmd"></code></pre>
+            </details>
+            <div class="lab-tasks-section" id="tasks-xss"></div>
+          </div>
+
+          <!-- Lab 3: Path Traversal (Virtual POSIX FS) -->
+          <div class="lab-card" id="lab-path" data-lab-id="path">
+            <div class="lab-card-head">
+              <h3><i data-lucide="folder" style="color: var(--accent-warning);"></i> Lab 3: Path Traversal &amp; Prefix Bypass (Virtual FS)</h3>
+              <div class="lab-head-badges">
+                <span class="lab-solved-badge" id="solved-badge-path">✓ SOLVED</span>
+                <span class="level-badge level-intermediate">Basic → Hard</span>
+              </div>
+            </div>
+            <p>Read files from an isolated virtual filesystem rooted at <code>/var/www/html/uploads/</code> (zero access to your real OS files). Try reading <code>/etc/passwd</code>, <code>/var/www/html/config/.env</code>, or exploit the sibling-directory prefix bug on <strong>Hard</strong> to steal <code>uploads_private/flag.txt</code>!</p>
+
+            <div class="lab-controls-grid">
+              <div class="lab-input-group">
+                <label for="pathDifficultySelect">Defense Difficulty</label>
+                <select id="pathDifficultySelect">
+                  <option value="easy">Easy (No validation)</option>
+                  <option value="medium">Medium (Single strip of '../')</option>
+                  <option value="hard">Hard (URL-decode + missing trailing slash check)</option>
+                  <option value="patched">Patched (Recursive decode + strict '/' boundary)</option>
+                </select>
+              </div>
+              <div class="lab-input-group">
+                <label for="pathInput">Requested Filename</label>
+                <div class="lab-input-row">
+                  <input type="text" id="pathInput" value="welcome.txt" placeholder="e.g. welcome.txt or report.txt">
+                  <button class="btn-primary" id="pathRunBtn" type="button">Fetch File</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="hint-bar">
+              <button class="hint-btn" data-hint-target="path-h1" type="button">Hint 1</button>
+              <button class="hint-btn" data-hint-target="path-sol" type="button">Solution</button>
+              <div class="hint-panel" id="path-h1">On <strong>Hard</strong>, the server checks <code>canonical.startswith('/var/www/html/uploads')</code> WITHOUT a trailing slash. Think about sibling folder names!</div>
+              <div class="hint-panel" id="path-sol">
+                <div class="sol-line"><span class="sol-tag">Easy</span> <code>../../../../etc/passwd</code></div>
+                <div class="sol-line"><span class="sol-tag">Medium</span> <code>....//....//....//....//etc/passwd</code></div>
+                <div class="sol-line"><span class="sol-tag">Hard (prefix bug)</span> <code>../uploads_private/flag.txt</code></div>
+                <div class="sol-line"><span class="sol-tag">Config Leak</span> <code>../config/.env</code></div>
+              </div>
+            </div>
+
+            <div class="lab-output-box" aria-live="polite">
+              <span class="lab-status-pill pill-neutral" id="pathStatusPill">Access Status</span>
+              <div class="lab-meta-line"><strong>Combined Path:</strong> <code id="pathResolved"></code></div>
+              <div class="lab-meta-line"><strong>Canonicalized Path:</strong> <code id="pathCanonical"></code></div>
+              <div id="pathResultText" class="lab-feedback"></div>
+              <pre class="lab-pre" id="pathFileContent" style="display: none;"></pre>
+            </div>
+            <details class="curl-details">
+              <summary>Copy cURL / Burp Request</summary>
+              <pre><button class="copy-code-btn" onclick="copySnippet(this)">Copy</button><code id="pathCurlCmd"></code></pre>
+            </details>
+            <div class="lab-tasks-section" id="tasks-path"></div>
+          </div>
+
+          <!-- Lab 4: IDOR / Broken Object Level Authorization -->
+          <div class="lab-card" id="lab-idor" data-lab-id="idor">
+            <div class="lab-card-head">
+              <h3><i data-lucide="user-x" style="color: var(--accent-danger);"></i> Lab 4: IDOR &amp; Broken Access Control</h3>
+              <div class="lab-head-badges">
+                <span class="lab-solved-badge" id="solved-badge-idor">✓ SOLVED</span>
+                <span class="level-badge level-intermediate">Basic → Hard</span>
+              </div>
+            </div>
+            <p>You are logged in as <strong>alice</strong> (<code>user_id = 2</code>, <code>role = user</code>). Try accessing <strong>admin</strong> (<code>id = 1</code>) or <strong>bob</strong> (<code>id = 3</code>) billing records and API keys across each defense tier.</p>
+
+            <div class="lab-controls-grid">
+              <div class="lab-input-group">
+                <label for="idorDifficultySelect">Defense Difficulty</label>
+                <select id="idorDifficultySelect">
+                  <option value="easy">Easy (No ownership check)</option>
+                  <option value="medium">Medium (Trusts client X-User-Id header)</option>
+                  <option value="hard">Hard (Trusts unsigned Base64 role token)</option>
+                  <option value="patched">Patched (Server-side session ownership check)</option>
+                </select>
+              </div>
+              <div class="lab-input-group">
+                <label for="idorIdInput">Target Record ID (1=admin, 2=alice, 3=bob, 4=charlie)</label>
+                <div class="lab-input-row">
+                  <input type="text" id="idorIdInput" value="2" placeholder="1, 2, 3, or DOC-1001">
+                  <button class="btn-primary" id="idorRunBtn" type="button">Request Record</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="lab-controls-grid">
+              <div class="lab-input-group">
+                <label for="idorHeaderInput">Client Header: X-User-Id (for Medium)</label>
+                <input type="text" id="idorHeaderInput" value="2" placeholder="2">
+              </div>
+              <div class="lab-input-group">
+                <label for="idorTokenInput">Unsigned Base64 Token (for Hard)</label>
+                <input type="text" id="idorTokenInput" value="eyJ1c2VyIjoiYWxpY2UiLCJyb2xlIjoidXNlciJ9" placeholder="Base64 JSON token">
+              </div>
+            </div>
+
+            <div class="hint-bar">
+              <button class="hint-btn" data-hint-target="idor-h1" type="button">Hint 1</button>
+              <button class="hint-btn" data-hint-target="idor-sol" type="button">Solution</button>
+              <div class="hint-panel" id="idor-h1">Use the <strong>Decoder &amp; JWT</strong> tab to decode the Base64 token on <strong>Hard</strong>, change <code>user</code> to <code>admin</code>, re-encode, and paste it back!</div>
+              <div class="hint-panel" id="idor-sol">
+                <div class="sol-line"><span class="sol-tag">Easy</span> ID <code>1</code> (admin) or <code>3</code> (bob)</div>
+                <div class="sol-line"><span class="sol-tag">Medium</span> ID <code>1</code> + Header <code>X-User-Id: 1</code></div>
+                <div class="sol-line"><span class="sol-tag">Hard</span> ID <code>1</code> + Token <code>eyJ1c2VyIjoiYWxpY2UiLCJyb2xlIjoiYWRtaW4ifQ==</code></div>
+              </div>
+            </div>
+
+            <div class="lab-output-box" aria-live="polite">
+              <span class="lab-status-pill pill-neutral" id="idorStatusPill">Ready</span>
+              <div class="lab-meta-line" id="idorDefenseNote"></div>
+              <pre class="lab-pre" id="idorOutputJson"></pre>
+            </div>
+            <details class="curl-details">
+              <summary>Copy cURL / Burp Request</summary>
+              <pre><button class="copy-code-btn" onclick="copySnippet(this)">Copy</button><code id="idorCurlCmd"></code></pre>
+            </details>
+            <div class="lab-tasks-section" id="tasks-idor"></div>
+          </div>
+
+          <!-- Lab 5: Auth Enumeration, Timing & Weak Reset OTP -->
+          <div class="lab-card" id="lab-auth" data-lab-id="auth">
+            <div class="lab-card-head">
+              <h3><i data-lucide="shield-alert" style="color: var(--accent);"></i> Lab 5: Auth Enumeration, Timing &amp; Reset OTP</h3>
+              <div class="lab-head-badges">
+                <span class="lab-solved-badge" id="solved-badge-auth">✓ SOLVED</span>
+                <span class="level-badge level-intermediate">Ch. 6 Auth</span>
+              </div>
+            </div>
+            <p>Spot valid usernames via verbose login errors (<strong>Easy</strong>), response timing side-channels (<strong>Medium</strong>), or weak unthrottled 4-digit password reset OTPs.</p>
+
+            <div class="lab-controls-grid">
+              <div class="lab-input-group">
+                <label for="authActionSelect">Action</label>
+                <select id="authActionSelect">
+                  <option value="login">Login (Check Error / Timing)</option>
+                  <option value="reset">Password Reset (4-Digit OTP)</option>
+                </select>
+              </div>
+              <div class="lab-input-group">
+                <label for="authDifficultySelect">Defense Difficulty</label>
+                <select id="authDifficultySelect">
+                  <option value="easy">Easy (Verbose errors + no rate limit)</option>
+                  <option value="medium">Medium (Uniform text, ~240ms timing leak)</option>
+                  <option value="hard">Hard (Subtle ~60ms leak + 6-digit reset PIN)</option>
+                  <option value="patched">Patched (Uniform + constant timing + strong link)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="lab-controls-grid">
+              <div class="lab-input-group">
+                <label for="authUserInput">Username (try <code>admin</code> vs <code>nobody</code>)</label>
+                <input type="text" id="authUserInput" value="nobody">
+              </div>
+              <div class="lab-input-group">
+                <label for="authSecretInput">Password or Reset OTP</label>
+                <div class="lab-input-row">
+                  <input type="text" id="authSecretInput" value="wrongpass" placeholder="Password or 4-digit OTP">
+                  <button class="btn-primary" id="authRunBtn" type="button">Send Request</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="hint-bar">
+              <button class="hint-btn" data-hint-target="auth-h1" type="button">Hint 1</button>
+              <button class="hint-btn" data-hint-target="auth-sol" type="button">Solution</button>
+              <div class="hint-panel" id="auth-h1">Compare the returned message and <strong>timingMs</strong> between username <code>nobody</code> (~8ms) and <code>admin</code> (~242ms).</div>
+              <div class="hint-panel" id="auth-sol">
+                <div class="sol-line"><span class="sol-tag">Login Enum</span> Username <code>admin</code> + any wrong password (real ~240ms delay!)</div>
+                <div class="sol-line"><span class="sol-tag">Weak OTP Reset</span> Action <code>Reset</code> + <code>admin</code> + OTP <code>0420</code></div>
+              </div>
+            </div>
+
+            <div class="lab-output-box" aria-live="polite">
+              <span class="lab-status-pill pill-neutral" id="authStatusPill">Ready</span>
+              <div class="lab-meta-line" id="authTimingLine"></div>
+              <pre class="lab-pre" id="authOutputBox"></pre>
+            </div>
+            <details class="curl-details">
+              <summary>Copy cURL / Burp Request (supports real timing check!)</summary>
+              <pre><button class="copy-code-btn" onclick="copySnippet(this)" type="button">Copy</button><code id="authCurlCmd"></code></pre>
+            </details>
+            <div class="lab-tasks-section" id="tasks-auth"></div>
+          </div>
+
+          <!-- Lab 6: Business Logic — Cart Manipulation & Step-Skipping -->
+          <div class="lab-card" id="lab-logic" data-lab-id="logic">
+            <div class="lab-card-head">
+              <h3><i data-lucide="shopping-cart" style="color: var(--accent-warning);"></i> Lab 6: Business Logic — Cart &amp; Step Skipping</h3>
+              <div class="lab-head-badges">
+                <span class="lab-solved-badge" id="solved-badge-logic">✓ SOLVED</span>
+                <span class="level-badge level-intermediate">Ch. 11 Logic</span>
+              </div>
+            </div>
+            <p>A laptop costs <strong>$1,200</strong> and a sticker costs <strong>$10</strong>. Exploit missing bounds checks (negative quantities) or workflow step-skipping (<code>/confirm</code> before payment) — then switch to <strong>Patched</strong>.</p>
+
+            <div class="lab-controls-grid">
+              <div class="lab-input-group">
+                <label for="logicDifficultySelect">Defense Difficulty</label>
+                <select id="logicDifficultySelect">
+                  <option value="easy">Easy (No bounds check / No state machine)</option>
+                  <option value="medium">Medium (Blocks neg qty, allows /confirm skip)</option>
+                  <option value="hard">Hard (Trusts client paymentDone: true JSON)</option>
+                  <option value="patched">Patched (qty &gt;= 0 + server PAYMENT_CONFIRMED)</option>
+                </select>
+              </div>
+              <div class="lab-input-group">
+                <label for="logicActionSelect">Checkout Endpoint</label>
+                <select id="logicActionSelect">
+                  <option value="checkout">POST /checkout/calculate</option>
+                  <option value="confirm">POST /checkout/confirm (skip payment!)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="lab-controls-grid">
+              <div class="lab-input-group">
+                <label for="logicLaptopQty">Laptop Qty ($1,200 each)</label>
+                <input type="number" id="logicLaptopQty" value="1">
+              </div>
+              <div class="lab-input-group">
+                <label for="logicStickerQty">Sticker Qty ($10 each)</label>
+                <div class="lab-input-row">
+                  <input type="number" id="logicStickerQty" value="0">
+                  <button class="btn-primary" id="logicRunBtn" type="button">Submit Order</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="hint-bar">
+              <button class="hint-btn" data-hint-target="logic-h1" type="button">Hint 1</button>
+              <button class="hint-btn" data-hint-target="logic-sol" type="button">Solution</button>
+              <div class="hint-panel" id="logic-h1">What happens to the total price if you add <code>-120</code> stickers? Or what if you call <code>/checkout/confirm</code> without paying?</div>
+              <div class="hint-panel" id="logic-sol">
+                <div class="sol-line"><span class="sol-tag">Negative Qty</span> Laptop <code>1</code>, Sticker <code>-120</code> (total = $0)</div>
+                <div class="sol-line"><span class="sol-tag">Step Skip</span> Endpoint = <code>POST /checkout/confirm</code></div>
+              </div>
+            </div>
+
+            <div class="lab-output-box" aria-live="polite">
+              <span class="lab-status-pill pill-neutral" id="logicStatusPill">Ready</span>
+              <pre class="lab-pre" id="logicOutputBox"></pre>
+            </div>
+            <details class="curl-details">
+              <summary>Copy cURL / Burp Request</summary>
+              <pre><button class="copy-code-btn" onclick="copySnippet(this)" type="button">Copy</button><code id="logicCurlCmd"></code></pre>
+            </details>
+            <div class="lab-tasks-section" id="tasks-logic"></div>
+          </div>
+
+          <!-- Lab 7: SSRF & Cloud Metadata Sandbox -->
+          <div class="lab-card" id="lab-ssrf" data-lab-id="ssrf">
+            <div class="lab-card-head">
+              <h3><i data-lucide="globe" style="color: var(--accent-secondary);"></i> Lab 7: SSRF &amp; Cloud Metadata Sandbox</h3>
+              <div class="lab-head-badges">
+                <span class="lab-solved-badge" id="solved-badge-ssrf">✓ SOLVED</span>
+                <span class="level-badge level-advanced">Ch. 10 / 17 SSRF</span>
+              </div>
+            </div>
+            <p>Isolated virtual avatar-fetcher sandbox (<strong>zero real outbound network traffic!</strong>). Fetch internal admin panels or simulated AWS IMDSv1 metadata credentials, then bypass the literal loopback blacklist on <strong>Medium</strong>.</p>
+
+            <div class="lab-controls-grid">
+              <div class="lab-input-group">
+                <label for="ssrfDifficultySelect">Defense Difficulty</label>
+                <select id="ssrfDifficultySelect">
+                  <option value="easy">Easy (No URL restriction)</option>
+                  <option value="medium">Medium (Blocks literal localhost &amp; 127.0.0.1)</option>
+                  <option value="hard">Hard (Blocks IPv4 + metadata, misses IPv6 &amp; @)</option>
+                  <option value="patched">Patched (Strict CDN allowlist + IMDSv2)</option>
+                </select>
+              </div>
+              <div class="lab-input-group">
+                <label for="ssrfUrlInput">Target URL to Fetch</label>
+                <div class="lab-input-row">
+                  <input type="text" id="ssrfUrlInput" value="https://example.com/avatar.png">
+                  <button class="btn-primary" id="ssrfRunBtn" type="button">Fetch URL</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="hint-bar">
+              <button class="hint-btn" data-hint-target="ssrf-h1" type="button">Hint 1</button>
+              <button class="hint-btn" data-hint-target="ssrf-sol" type="button">Solution</button>
+              <div class="hint-panel" id="ssrf-h1">Blocking only <code>127.0.0.1</code> fails against alternate IP representations (decimal <code>2130706433</code>, short <code>127.1</code>) and cloud metadata IP <code>169.254.169.254</code>!</div>
+              <div class="hint-panel" id="ssrf-sol">
+                <div class="sol-line"><span class="sol-tag">Easy</span> <code>http://127.0.0.1/admin</code></div>
+                <div class="sol-line"><span class="sol-tag">Medium Bypass</span> <code>http://2130706433/admin</code></div>
+                <div class="sol-line"><span class="sol-tag">Cloud Metadata</span> <code>http://169.254.169.254/latest/meta-data/iam/security-credentials/web-app-role</code></div>
+              </div>
+            </div>
+
+            <div class="lab-output-box" aria-live="polite">
+              <span class="lab-status-pill pill-neutral" id="ssrfStatusPill">Ready</span>
+              <div class="lab-meta-line" id="ssrfMessageLine"></div>
+              <pre class="lab-pre" id="ssrfOutputBox"></pre>
+            </div>
+            <details class="curl-details">
+              <summary>Copy cURL / Burp Request</summary>
+              <pre><button class="copy-code-btn" onclick="copySnippet(this)" type="button">Copy</button><code id="ssrfCurlCmd"></code></pre>
+            </details>
+            <div class="lab-tasks-section" id="tasks-ssrf"></div>
+          </div>
+
+          <!-- Lab 8: API Mass Assignment -->
+          <div class="lab-card" id="lab-massassign" data-lab-id="massassign">
+            <div class="lab-card-head">
+              <h3><i data-lucide="file-json" style="color: var(--accent-danger);"></i> Lab 8: API Mass Assignment (Auto-Binding)</h3>
+              <div class="lab-head-badges">
+                <span class="lab-solved-badge" id="solved-badge-massassign">✓ SOLVED</span>
+                <span class="level-badge level-advanced">Mod 24 API</span>
+              </div>
+            </div>
+            <p>Update your profile JSON (<code>POST /api/lab/massassign</code>). On <strong>Easy</strong>, the backend blindly binds every JSON key onto the database user object! Escalate Alice to <code>admin</code>.</p>
+
+            <div class="lab-input-group">
+              <label for="massDifficultySelect">Defense Difficulty</label>
+              <select id="massDifficultySelect">
+                <option value="easy">Easy (Blind ORM auto-binding)</option>
+                <option value="hard">Hard (Blocks top-level role, misses nested meta)</option>
+                <option value="patched">Patched (Explicit DTO allowlist: display_name, bio)</option>
               </select>
             </div>
-
             <div class="lab-input-group">
-              <label>Input Value (Try: <code>admin' --</code> or <code>' UNION SELECT username, password FROM users--</code>):</label>
-              <input type="text" id="sqliInput" value="admin' --" placeholder="Enter injection payload">
+              <label for="massBodyInput">JSON Request Body</label>
+              <textarea id="massBodyInput" rows="4">{"display_name": "Alice Doe", "bio": "Learning AppSec"}</textarea>
+            </div>
+            <button class="btn-primary" id="massRunBtn" type="button" style="margin-bottom: 0.5rem;">Send Profile Update</button>
+
+            <div class="hint-bar">
+              <button class="hint-btn" data-hint-target="mass-sol" type="button">Solution</button>
+              <div class="hint-panel" id="mass-sol">Add <code>"role": "admin", "is_admin": true</code> to the JSON body and send!</div>
             </div>
 
-            <div class="lab-output-box">
-              <span class="lab-status-pill pill-danger" id="sqliStatusPill">Vulnerable Query Preview</span>
-              <div id="sqliOutputQuery" style="color: #38bdf8; margin-top: 0.5rem;"></div>
-              <div id="sqliResultFeedback" style="margin-top: 0.75rem; color: #cbd5e1;"></div>
+            <div class="lab-output-box" aria-live="polite">
+              <span class="lab-status-pill pill-neutral" id="massStatusPill">Ready</span>
+              <div class="lab-meta-line" id="massMessageLine"></div>
+              <pre class="lab-pre" id="massOutputBox"></pre>
+            </div>
+            <details class="curl-details">
+              <summary>Copy cURL / Burp Request</summary>
+              <pre><button class="copy-code-btn" onclick="copySnippet(this)" type="button">Copy</button><code id="massCurlCmd"></code></pre>
+            </details>
+            <div class="lab-tasks-section" id="tasks-massassign"></div>
+          </div>
+
+          <!-- Declarative Mount for Labs 9 - 17 (JWT, CMDi, XXE, CSRF/CORS, Race, ZipSlip, Proto, OAuth, Chained CTF Box) -->
+          <div id="dynamicLabsMount"></div>
+        </div>
+
+        <!-- Tab 4: Decoder / Encoder & JWT Inspector -->
+        <div class="tab-pane" id="pane-decoder" role="tabpanel">
+          <div class="lab-card">
+            <div class="lab-card-head">
+              <h3><i data-lucide="terminal" style="color: var(--accent);"></i> Encoder / Decoder Utility (Burp Decoder Lite)</h3>
+              <span class="level-badge level-basic">Foundation Tool</span>
+            </div>
+            <p>Quickly encode or decode payloads while testing SQLi, XSS, Path Traversal, and canonicalization bypasses (Ch. 2 &amp; Ch. 3).</p>
+
+            <div class="lab-input-group">
+              <label for="decoderInput">Input Text</label>
+              <textarea id="decoderInput" rows="4" placeholder="Paste raw payload, URL string, Base64, Hex, or HTML entities...">../etc/passwd</textarea>
+            </div>
+
+            <div class="decoder-actions">
+              <button class="btn-secondary dec-btn" data-op="url-enc">URL Encode</button>
+              <button class="btn-secondary dec-btn" data-op="url-dbl">Double URL Encode</button>
+              <button class="btn-secondary dec-btn" data-op="url-dec">URL Decode</button>
+              <button class="btn-secondary dec-btn" data-op="b64-enc">Base64 Encode</button>
+              <button class="btn-secondary dec-btn" data-op="b64-dec">Base64 Decode</button>
+              <button class="btn-secondary dec-btn" data-op="hex-enc">Hex Encode</button>
+              <button class="btn-secondary dec-btn" data-op="hex-dec">Hex Decode</button>
+              <button class="btn-secondary dec-btn" data-op="html-enc">HTML Encode</button>
+              <button class="btn-secondary dec-btn" data-op="html-dec">HTML Decode</button>
+            </div>
+
+            <div class="lab-input-group" style="margin-top: 1rem;">
+              <label for="decoderOutput">Output</label>
+              <div class="lab-input-row">
+                <textarea id="decoderOutput" rows="4" readonly placeholder="Transformed output appears here..."></textarea>
+              </div>
+              <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem;">
+                <button class="btn-primary" id="decoderCopyBtn" type="button">Copy Output</button>
+                <button class="btn-secondary" id="decoderSwapBtn" type="button">Use Output as Input (Chain!)</button>
+              </div>
             </div>
           </div>
 
           <div class="lab-card">
-            <h3><i data-lucide="code" style="color: var(--accent-secondary);"></i> Lab 2: XSS Reflection & Filter Simulator</h3>
-            <p>Observe how different sanitization approaches (None, Naive String Replace, and Context-Aware HTML Entity Encoding) handle malicious payloads.</p>
+            <div class="lab-card-head">
+              <h3><i data-lucide="key-round" style="color: var(--accent-warning);"></i> JWT Inspector &amp; Security Check</h3>
+              <span class="level-badge level-intermediate">Ch. 7 Sessions</span>
+            </div>
+            <p>Decode any JSON Web Token locally inside your browser (never sent over any network) and check for common weaknesses like <code>alg: none</code>, missing <code>exp</code>, or sensitive claims.</p>
 
             <div class="lab-input-group">
-              <label>Defense Mode:</label>
-              <select id="xssModeSelect">
-                <option value="none">None (Completely Vulnerable)</option>
-                <option value="naive">Naive Replace (Removes `&lt;script&gt;` once)</option>
-                <option value="secure">Secure (HTML Entity Encoded)</option>
-              </select>
+              <label for="jwtInput">JWT Token (header.payload.signature)</label>
+              <textarea id="jwtInput" rows="3">eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJzdWIiOiIyIiwidXNlciI6ImFsaWNlIiwicm9sZSI6InVzZXIifQ.</textarea>
             </div>
+            <div class="lab-output-box" id="jwtOutput" aria-live="polite"></div>
 
-            <div class="lab-input-group">
-              <label>Payload (Try: <code>&lt;script&gt;alert(1)&lt;/script&gt;</code> or <code>&lt;img src=x onerror=alert(1)&gt;</code> or <code>&lt;scr&lt;script&gt;ipt&gt;alert(1)&lt;/script&gt;</code>):</label>
-              <input type="text" id="xssInput" value="<img src=x onerror=alert('XSS')>" placeholder="Enter XSS payload">
-            </div>
-
-            <div class="lab-output-box">
-              <span class="lab-status-pill pill-danger" id="xssStatusPill">Filter Status</span>
-              <div style="margin-top: 0.5rem;"><strong>Raw Rendered HTML:</strong> <code id="xssRenderedHtml"></code></div>
-              <div style="margin-top: 0.5rem; color: #a3e635;" id="xssExecutionResult"></div>
-            </div>
-          </div>
-
-          <div class="lab-card">
-            <h3><i data-lucide="folder" style="color: var(--accent-warning);"></i> Lab 3: Path Traversal & Normalization Simulator</h3>
-            <p>Explore directory traversal sequences and observe how the web application resolves canonical file paths on the server.</p>
-
-            <div class="lab-input-group">
-              <label>Requested Filename / Parameter (Try: <code>../../../../etc/passwd</code> or <code>....//....//etc/shadow</code>):</label>
-              <input type="text" id="pathInput" value="../../etc/passwd">
-            </div>
-
-            <div class="lab-output-box">
-              <span class="lab-status-pill pill-danger" id="pathStatusPill">Access Status</span>
-              <div style="margin-top: 0.5rem;"><strong>Simulated Server Path:</strong> <code id="pathResolved">/var/www/html/../../etc/passwd</code></div>
-              <div style="margin-top: 0.5rem;"><strong>Canonicalized Path:</strong> <code id="pathCanonical">/etc/passwd</code></div>
-              <div style="margin-top: 0.5rem;" id="pathResultText"></div>
+            <div style="margin-top:1.15rem;padding-top:1rem;border-top:1px solid var(--border-subtle);">
+              <h4 style="margin:0 0 0.5rem;font-size:0.95rem;">JWT Forge &amp; HS256 Signer (For Lab 9 &amp; CorpVault Box)</h4>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
+                <div class="lab-input-group" style="margin:0;">
+                  <label for="jwtForgeHeader">Header JSON</label>
+                  <input type="text" id="jwtForgeHeader" value='{"alg":"HS256","typ":"JWT"}'>
+                </div>
+                <div class="lab-input-group" style="margin:0;">
+                  <label for="jwtForgeSecret">HMAC Secret (empty = blank key / none = no sig)</label>
+                  <input type="text" id="jwtForgeSecret" placeholder="e.g. secret123 or chain_hs256_master_2026" value="secret123">
+                </div>
+              </div>
+              <div class="lab-input-group" style="margin-top:0.65rem;">
+                <label for="jwtForgePayload">Payload Claims JSON</label>
+                <input type="text" id="jwtForgePayload" value='{"sub":"alice","role":"admin"}'>
+              </div>
+              <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.5rem;">
+                <button class="btn-primary" id="jwtForgeBtn" type="button">Sign / Forge JWT</button>
+                <button class="btn-secondary" id="jwtForgeCopyBtn" type="button">Copy Forged JWT</button>
+              </div>
+              <textarea id="jwtForgeOutput" rows="2" readonly style="margin-top:0.55rem;" placeholder="Forged JWT appears here..."></textarea>
             </div>
           </div>
         </div>
 
-        <!-- Tab 4: Personal Notes Pane -->
-        <div class="tab-pane" id="pane-mynotes">
+        <!-- Tab 5: Personal Notes Pane -->
+        <div class="tab-pane" id="pane-mynotes" role="tabpanel">
           <div class="notes-container">
             <div class="notes-header">
               <div>
@@ -273,42 +825,67 @@
           </div>
         </div>
 
-        <!-- Tab 5: Grand Exam Mode -->
-        <div class="tab-pane" id="pane-exam">
+        <!-- Tab 6: Grand Exam Mode -->
+        <div class="tab-pane" id="pane-exam" role="tabpanel">
           <div class="exam-container" id="examStartView">
-            <div class="exam-icon">🏆</div>
-            <h2>WAHH Grand Web Security Mastery Exam</h2>
-            <p style="max-width: 600px; margin: 1rem auto; color: var(--text-muted);">
-              Test your comprehensive knowledge across all 21 chapters of The Web Application Hacker's Handbook. This timed mock assessment selects 25 randomized questions from the entire course curriculum.
+            <div class="exam-icon" aria-hidden="true">🏆</div>
+            <h2>WebSecLab Grand Web Security Mastery Exam</h2>
+            <p style="max-width: 640px; margin: 0.75rem auto 1.25rem; color: var(--text-muted);">
+              Test your mastery across all 21 chapters with our real timed mock exam drawn from the <strong id="examPoolCount">100</strong>-question bank. Earn a downloadable certificate at 80%+.
             </p>
-            <div style="margin: 1.5rem 0; color: var(--text-dim); font-size: 0.9rem;">
-              <span>Questions: <strong>25</strong></span> • 
-              <span>Passing Score: <strong>80% (20/25)</strong></span> • 
-              <span>Certification: <strong>Included</strong></span>
+
+            <div class="exam-config-row">
+              <div class="lab-input-group" style="max-width: 260px;">
+                <label for="examLengthSelect">Exam Length &amp; Time Limit</label>
+                <select id="examLengthSelect">
+                  <option value="25">25 Questions (15 min)</option>
+                  <option value="45">45 Questions (30 min)</option>
+                  <option value="60">60 Questions (45 min)</option>
+                </select>
+              </div>
+              <div class="lab-input-group" style="max-width: 260px;">
+                <label for="examCandidateName">Your Name (for Certificate)</label>
+                <input type="text" id="examCandidateName" placeholder="e.g. Rakib Hasan" value="">
+              </div>
+            </div>
+
+            <div style="margin: 1rem 0 1.5rem; color: var(--text-dim); font-size: 0.9rem;">
+              <span>Passing Score: <strong>80%</strong></span> • 
+              <span>Timer: <strong>Live Countdown</strong></span> • 
+              <span>Certificate: <strong>HTML Download / Print</strong></span>
             </div>
             <button class="btn-primary" id="startExamBtn" style="padding: 0.75rem 2rem; font-size: 1rem; margin: 0 auto;">
-              Begin Mastery Exam
+              Begin Timed Exam
             </button>
           </div>
 
           <div id="examActiveView" style="display: none;">
-            <div class="quiz-header">
+            <div class="quiz-header exam-sticky-header">
               <div>
                 <h3>Grand Exam In Progress</h3>
-                <p id="examProgressLabel">Question 1 of 25</p>
+                <p id="examProgressLabel">Answered 0 of 25 questions</p>
               </div>
-              <div>
+              <div style="display: flex; align-items: center; gap: 1rem;">
+                <div class="exam-timer-pill" id="examTimerDisplay" aria-live="off">15:00</div>
                 <button class="btn-primary" id="submitExamBtn">Submit Exam</button>
               </div>
             </div>
             <div id="examQuestionsList"></div>
           </div>
 
-          <div id="examResultView" style="display: none; text-align: center; padding: 2rem;">
-            <div class="exam-score-ring" id="examScoreDisplay">0%</div>
-            <h2 id="examResultTitle">Exam Finished</h2>
-            <p id="examResultSubtitle" style="color: var(--text-muted); margin: 0.75rem 0 1.5rem;"></p>
-            <button class="btn-primary" id="retakeExamBtn" style="margin: 0 auto;">Take Another Exam</button>
+          <div id="examResultView" style="display: none; padding: 1rem 0;">
+            <div class="exam-container">
+              <div class="exam-score-ring" id="examScoreDisplay">0%</div>
+              <h2 id="examResultTitle">Exam Finished</h2>
+              <p id="examResultSubtitle" style="color: var(--text-muted); margin: 0.75rem auto 1.25rem; max-width: 640px;"></p>
+              <div style="display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap;">
+                <button class="btn-primary" id="downloadCertBtn" style="display: none;">Download Certificate</button>
+                <button class="btn-secondary" id="retakeExamBtn">Take Another Exam</button>
+              </div>
+            </div>
+
+            <div id="examBreakdownBox" class="section-block" style="margin-top: 1.5rem;"></div>
+            <div id="examReviewBox" class="section-block" style="margin-top: 1.5rem;"></div>
           </div>
         </div>
 
@@ -319,16 +896,16 @@
   <!-- ==========================================================================
        Search Modal (Ctrl+K)
        ========================================================================== -->
-  <div class="modal-overlay" id="searchModal">
+  <div class="modal-overlay" id="searchModal" role="dialog" aria-modal="true" aria-label="Global Search">
     <div class="modal-card">
       <div class="search-input-header">
         <i data-lucide="search" style="color: var(--accent);"></i>
         <input type="text" id="searchInput" placeholder="Search chapters, vulnerabilities, headers, payloads, tools..." autocomplete="off">
-        <button class="btn-icon" id="closeSearchBtn" style="border: none;">✕</button>
+        <button class="btn-icon" id="closeSearchBtn" style="border: none;" aria-label="Close Search">✕</button>
       </div>
       <div class="search-results-list" id="searchResults">
         <div style="padding: 2rem; text-align: center; color: var(--text-dim);">
-          Type at least 2 characters to search across all 21 chapters and quiz questions.
+          Type at least 2 characters to search across all 21 chapters, cheat sheets, and quiz questions.
         </div>
       </div>
     </div>
@@ -337,17 +914,17 @@
   <!-- ==========================================================================
        Data Backup / Restore Modal
        ========================================================================== -->
-  <div class="modal-overlay" id="backupModal">
+  <div class="modal-overlay" id="backupModal" role="dialog" aria-modal="true" aria-label="Backup and Restore Progress">
     <div class="modal-card" style="padding: 2rem;">
       <h3 style="margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
         <i data-lucide="hard-drive" style="color: var(--accent);"></i>
-        Backup & Restore Study Progress
+        Backup &amp; Restore Study Progress
       </h3>
       <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">
         Export your completed chapters, quiz scores, and personal study notes to a JSON file, or restore them onto another device.
       </p>
 
-      <div style="display: flex; gap: 1rem; margin-bottom: 1.5rem;">
+      <div style="display: flex; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap;">
         <button class="btn-primary" id="exportDataBtn">
           <i data-lucide="download" style="width: 16px;"></i>
           Export Progress JSON
@@ -369,7 +946,7 @@
   </div>
 
   <!-- Scripts -->
-  <script src="js/curriculum.js?v=3"></script>
-  <script src="js/app.js?v=3"></script>
+  <script src="js/curriculum.js?v=22"></script>
+  <script src="js/app.js?v=22"></script>
 </body>
 </html>

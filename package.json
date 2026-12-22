@@ -1,7 +1,7 @@
 {
-  "name": "wahh-learning-platform",
-  "version": "1.0.0",
-  "description": "Interactive Web Security Learning Academy for The Web Application Hacker's Handbook",
+  "name": "webseclab",
+  "version": "2.0.0",
+  "description": "WebSecLab: Interactive Web Security Labs, OWASP Top 10 & AppSec Learning Academy",
   "main": "index.html",
   "scripts": {
     "start": "python3 server.py"

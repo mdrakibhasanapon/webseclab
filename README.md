@@ -1,86 +1,86 @@
-# WAHH Security Academy 🛡️
-### An Interactive Web-Based Learning Platform for *The Web Application Hacker's Handbook (2nd Edition)*
+# WebSecLab 🛡️
+### Interactive Web Security Labs, OWASP Top 10 & AppSec Academy *(Basic → Advanced)*
 
-[![Live Demo](https://img.shields.io/badge/Live-Demo-brightgreen.svg)](https://mdrakibhasanapon.github.io/wahh-learning-platform/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Topics Covered](https://img.shields.io/badge/Topics-110%20Core%20Topics-blueviolet.svg)](#curriculum-breakdown)
-[![Subtopics Covered](https://img.shields.io/badge/Subtopics-432%20Subtopics-orange.svg)](#curriculum-breakdown)
+[![Modules](https://img.shields.io/badge/Modules-26%20Modules-blueviolet.svg)](#complete-curriculum-coverage)
+[![Sections](https://img.shields.io/badge/Technical%20Sections-75%20Hand--Written-success.svg)](#complete-curriculum-coverage)
+[![Quiz Bank](https://img.shields.io/badge/Quiz%20Bank-100%20Questions-orange.svg)](#key-capabilities)
+[![Live Labs](https://img.shields.io/badge/CTF%20Labs-17%20Live%20Labs-red.svg)](#key-capabilities)
+[![Zero Dependencies](https://img.shields.io/badge/Backend-Python%20%2B%20SQLite3-teal.svg)](#quick-start)
 
-A self-contained web security academy built directly from the complete 21-chapter curriculum of *The Web Application Hacker's Handbook (2nd Edition)*. Designed for hands-on self-study and technical interview preparation in application security and penetration testing.
-
-🌐 **Live Website**: [https://mdrakibhasanapon.github.io/wahh-learning-platform/](https://mdrakibhasanapon.github.io/wahh-learning-platform/)
+A self-contained, zero-dependency web application security academy designed to take learners from **zero prerequisites** (HTTP, cookies, JWT, DevTools, Burp setup) through **intermediate exploitation** and **advanced auditing & architecture**, backed by **17 real SQLite, disk-sandbox, internal-HTTP, and chained CTF labs**.
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
-### Option 1: Live in Browser
-Open the live deployment directly at:
-**[https://mdrakibhasanapon.github.io/wahh-learning-platform/](https://mdrakibhasanapon.github.io/wahh-learning-platform/)**
-
-### Option 2: Run Locally (Zero External Dependencies)
-Clone the repository and launch the built-in Python web server:
-
+### Option 1: Run Locally with Live SQLite & Sandbox Labs (Recommended)
 ```bash
-git clone https://github.com/mdrakibhasanapon/wahh-learning-platform.git
 cd wahh-learning-platform
-./run.sh
+python server.py
 ```
+Then open **http://127.0.0.1:8080** in your browser.
+Locally, `server.py` binds strictly to `127.0.0.1` (localhost only). On cloud hosts (`PORT` / `HOST=0.0.0.0` / `SPACE_ID` / `RENDER`), it automatically listens on `0.0.0.0:$PORT`.
 
-Or run directly with Python:
+### Option 2: Free Full-Stack Cloud Hosting (All 17 Labs Live!)
+* **Render.com (Free Tier — Zero Config via `render.yaml`):**
+  1. Push this folder to a GitHub repository.
+  2. On Render, click **New + → Web Service** (or **Blueprint**), connect your repo (`python -u server.py`), choose **Free Plan**, and deploy!
+* **Hugging Face Spaces (Free Docker Tier — 2 vCPU / 16 GB RAM):**
+  1. Create a new Space selecting **Docker → Blank**, upload/push all files (including `Dockerfile`).
+  2. HF automatically builds and runs port `7860` with all 17 live labs active!
+
+### Option 3: Static / Offline Mode
+You can also open `index.html` directly (Study Notes, Quizzes, Grand Exam, Decoder/JWT Forge, and offline simulator run in-browser; Labs 9–17 require `server.py`).
+
+### Rebuild Curriculum Data
+To regenerate `js/curriculum.js` from the source scripts:
 ```bash
-python3 server.py
+python scripts/build_upgraded_curriculum.py
 ```
 
-Then visit **http://localhost:8080** in your web browser.
+---
 
-You can also open `index.html` directly in any modern browser without running a server.
+## Complete Curriculum Coverage
+
+- **26 Modules** organized into 3 clear learning tracks:
+  - **Basic Track:** **Start Here: Zero-to-Hero Beginner Guide** (Restaurant HTTP analogy, HTML/JS/SQL basics, terminal/curl, plain-English glossary), Intro, Ch 1–5, Ch 15, Master Vulnerability Index
+  - **Intermediate Track:** Ch 6–13 (Auth, Sessions, IDOR, SQLi, CMDi, Path Traversal, XXE, SSRF, Logic, XSS, CSRF, CORS), Ch 20
+  - **Advanced Track:** Ch 14 (Burp Automation), Ch 16–19 (Native Memory, Architecture, App Servers, Source Code Review), Ch 21 (13-Phase Methodology), **Module 23: Real-World CVE Case Studies (2024–2026)**, **Module 24: Extended & Modern Web Vulnerabilities (Low → Critical)**
+- **75 Technical Sections** with deep-dive rewrites across Ch 13–21, **Nmap Basic-to-Advanced guide** (Ch 20), real HTTP requests, vulnerable vs. fixed code, interview Q&A, 2024–2026 CVE root-cause analyses, and 24 extended modern vulnerability classes (0 boilerplate templates)
+- **116 Topics & 460 Subtopics** syllabus map + **46 Quick Cheat-Sheet Entries** + **100 Assessment Questions**
 
 ---
 
-## 📚 Complete Curriculum Coverage
+## Key Capabilities
 
-The platform contains 23 modules covering 100% of the 110 core topics and 432 subtopics:
-
-1. **Course Introduction & Overview**: Learning objectives, prerequisites, and syllabus roadmap
-2. **Chapter 1: Web Application (In)security**: Core security problem (arbitrary user input), attack surface, and security perimeter
-3. **Chapter 2: Core Defense Mechanisms**: User access triad (auth, session, access control), input validation strategies, and defensive canonicalization
-4. **Chapter 3: Web Application Technologies**: HTTP/1.1 and HTTP/2 mechanics, status codes, header parsing, cookies, and encodings (URL, HTML, Base64, Hex)
-5. **Chapter 4: Mapping the Application**: User-directed spidering, hidden file enumeration, debug parameters, and attack surface profiling
-6. **Chapter 5: Bypassing Client-Side Controls**: Intercepting hidden inputs, client-side validation tampering, ViewState analysis, and form limits
-7. **Chapter 6: Attacking Authentication**: Brute-force mechanics, rate limit bypasses, credential stuffing, password reset flaws, and multi-factor auth traps
-8. **Chapter 7: Attacking Session Management**: Session token entropy, predictability, tokens in URLs, session fixation, and termination logic
-9. **Chapter 8: Attacking Access Controls**: Broken Object Level Authorization (IDOR), horizontal vs vertical privilege escalation, and HTTP verb tampering
-10. **Chapter 9: Attacking Data Stores**: SQL injection (in-band, error-based, boolean blind, time-based, out-of-band), NoSQL injection, XPath, and LDAP
-11. **Chapter 10: Attacking Back-End Components**: OS command injection, directory traversal, LFI/RFI, XML external entity (XXE), and server-side request forgery (SSRF)
-12. **Chapter 11: Attacking Application Logic**: Flawed business assumptions, multi-step transaction skips, race conditions, and numeric truncation bugs
-13. **Chapter 12: Attacking Users: Cross-Site Scripting**: Reflected XSS, Stored XSS, DOM-based XSS, JavaScript execution sinks, contextual encoding, and Content Security Policy (CSP)
-14. **Chapter 13: Attacking Users: Other Techniques**: Cross-Site Request Forgery (CSRF), clickjacking framing protections, SOP/CORS misconfigurations, and open redirects
-15. **Chapter 14: Automating Customized Attacks**: Burp Intruder attack modes (Sniper, Battering Ram, Pitchfork, Cluster Bomb), grep extraction, session handling rules, and custom fuzzing
-16. **Chapter 15: Exploiting Information Disclosure**: Verbose stack traces, source leaks, sensitive `.git` repository exposure, and database error messages
-17. **Chapter 16: Attacking Native Compiled Applications**: Buffer overflows, heap vulnerabilities, format string bugs, and integer sign conversions
-18. **Chapter 17: Attacking Application Architecture**: Tiered trust assumptions, cloud metadata endpoints, API gateways, and multi-tenant isolation escapes
-19. **Chapter 18: Attacking the Application Server**: Default administrative consoles, dangerous HTTP methods (PUT/DELETE/TRACE), and reverse proxy path normalizations
-20. **Chapter 19: Finding Vulnerabilities in Source Code**: Static source code review, tracking tainted user input from sources to execution sinks, and dangerous functions
-21. **Chapter 20: A Web Application Hacker’s Toolkit**: Burp Suite Suite ecosystem, ffuf, sqlmap, custom automation scripts, and browser debugging tools
-22. **Chapter 21: A Web Application Hacker’s Methodology**: 13-phase structured penetration testing execution plan and reporting standards
-23. **Master Vulnerability & Reference Index**: Comprehensive attack primitives, defensive controls, and CVE cross-reference directory
+* **17 Live Hands-On CTF Labs (`server.py` + `labs_engine.py`, zero external dependencies) + Scoreboard:**
+  1. **SQL Injection (`/api/lab/sqli`):** Real in-memory SQLite3 engine (`login`, `union`, `blind` across **Easy / Medium / Hard / Patched**).
+  2. **XSS Reflection, Context & CSP (`/api/lab/xss`):** Filter bypass across **HTML body / Attribute / JS string** contexts + isolated iframe sandbox execution.
+  3. **Path Traversal (`/api/lab/path`):** Real sandboxed disk directory (`lab_sandbox/`) with `.env`, `/etc/passwd`, and sibling prefix bypass (`uploads_private/flag.txt`).
+  4. **IDOR / Access Control (`/api/lab/idor`):** Horizontal & vertical access control (`X-User-Id` header tamper, unsigned Base64 role token tamper, patched session check).
+  5. **Auth Enumeration & Reset (`/api/lab/auth`):** Verbose errors, real bcrypt latency timing (`8ms` vs `242ms`, `60ms` Hard leak), reset OTP rate-limit (`X-Forwarded-For` bypass).
+  6. **Business Logic (`/api/lab/logic`):** Negative-quantity cart manipulation, `/checkout/confirm` step-skipping, client-controlled `paymentDone` JSON bypass.
+  7. **SSRF & Cloud Metadata (`/api/lab/ssrf`):** Real background internal loopback HTTP microservice (`127.0.0.1`, decimal `2130706433`, `[::1]`, `example.com@127.0.0.1`, `169.254.169.254`).
+  8. **API Mass Assignment (`/api/lab/massassign`):** JSON auto-binding (`balance`, `role`) + nested `meta.is_admin` bypass vs. explicit DTO allowlist.
+  9. **JWT & Session Tampering (`/api/lab/jwt`):** `alg=none`, weak HS256 dictionary secret, `kid=../../dev/null` traversal + built-in WebCrypto JWT Forge.
+  10. **OS Command Injection (`/api/lab/cmdi`):** Safe diagnostic sandbox (`;`, `|` + `${IFS}`, `%0a` newline) vs. `shell=False`.
+  11. **XML External Entity / XXE (`/api/lab/xxe`):** ElementTree + sandboxed entity resolver vs. `defusedxml`.
+  12. **CSRF & CORS Misconfiguration (`/api/lab/csrf`):** Empty CSRF token, Origin substring, arbitrary/null/prefix CORS leaks, `SameSite=Strict`.
+  13. **Race Condition / TOCTOU (`/api/lab/race`):** Real multi-threaded 5-thread concurrent coupon exploit vs. mutex lock.
+  14. **Zip Slip (`/api/lab/zipslip`):** Real in-memory `zipfile.ZipFile` extraction traversal vs. `os.path.commonpath()`.
+  15. **Prototype Pollution (`/api/lab/proto`):** Recursive merge polluting `__proto__` and `constructor.prototype`.
+  16. **OAuth 2.0 / OIDC (`/api/lab/oauth`):** Open `redirect_uri`, empty `state` Login CSRF, prefix bypass, PKCE.
+  17. **CorpVault Full Chained CTF Box (`/api/lab/chainbox`):** Recon (`/robots.txt`) → `/backup` → LFI (`.env`) → HS256 JWT Forge → SSRF Root Flag.
+  * **81 Dynamic TryHackMe-Style Room Tasks (6,225 pts):** Questions dynamically filter to match the currently selected `Scenario` / `Context` / `Action` × `Difficulty` pair (including `Patched` verification checks across every lab) — with server-side SHA-256 verification (`/api/lab/task/submit`) and zero plaintext flags/passwords in client JS!
+* **Guided Hints & cURL Commands:** Progressive `Hint 1 -> Hint 2 -> Solution` controls plus ready-to-copy `curl` commands for practicing with Burp Suite.
+* **Built-in Decoder / Encoder & JWT Inspector:** URL, Double-URL, Base64, Hex, and HTML entity encode/decode with chaining, plus local JWT decoding and security checks (`alg: none`, missing `exp`, sensitive claims).
+* **Real Timed Grand Exam:** Choose **25 (15 min)**, **45 (30 min)**, or **60 (45 min)** questions from the 100-question bank with live countdown timer, chapter-wise accuracy breakdown, full answer review, and downloadable HTML certificate (80%+).
+* **XSS-Safe UI & Progress Persistence:** All dynamic content is escaped via `escapeHtml()` / `textContent`, 5 synchronized themes (including dark mode), `localStorage` auto-save, JSON export/import backup, and global search (`Ctrl + K`).
 
 ---
 
-## 🎯 Key Capabilities
-
-* **Interactive Assessment Quizzes**: Dedicated quizzes in every section with instant color-coded feedback and technical explanations.
-* **Syllabus Explorer**: Interactive roadmap cards with clickable subtopic pills jumping to specific subtopics.
-* **Security Playgrounds**: Hands-on client-side simulation labs for SQL Injection, XSS filtering, and Path Traversal.
-* **Grand 60-Question Certification Exam**: Timed cross-chapter assessment with automated scoring and performance breakdown.
-* **5 Synchronized Themes**: Light White theme by default with 5 accent choices (Ocean Cyan, Emerald Green, Warm Amber, Modern Violet, and Dark Cybersecurity Console).
-* **Local Study Notes & Progress**: Auto-saved chapter notes stored in browser `localStorage`, with one-click JSON backup and restore.
-* **Global Fuzzy Search**: Quick search modal (`Ctrl + K`) querying topics, subtopics, and attack vectors.
-
----
-
-## ⌨️ Keyboard Shortcuts
+## Keyboard Shortcuts
 
 | Shortcut | Action |
 |:---|:---|
@@ -92,8 +92,7 @@ The platform contains 23 modules covering 100% of the 110 core topics and 432 su
 
 ---
 
-## 👤 Author & Credits
+## Author & Credits
 
-* Curated and maintained by **rahatsahriarrafi** / **Team NullX**.
-* Based on the methodologies and curriculum of *The Web Application Hacker's Handbook (2nd Edition)* by Dafydd Stuttard & Marcus Pinto.
+* Original platform by **Team NullX / rahatsahriarrafi**, based on *The Web Application Hacker's Handbook (2nd Edition)* by Dafydd Stuttard & Marcus Pinto.
 * Released under the [MIT License](LICENSE).
