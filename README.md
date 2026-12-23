@@ -4,7 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Modules](https://img.shields.io/badge/Modules-27%20Modules-blueviolet.svg)](#complete-curriculum-coverage)
 [![Sections](https://img.shields.io/badge/Technical%20Sections-75%20Hand--Written-success.svg)](#complete-curriculum-coverage)
-[![Quiz Bank](https://img.shields.io/badge/Quiz%20Bank-104%20Questions-orange.svg)](#key-capabilities)
+[![Quiz Bank](https://img.shields.io/badge/Quiz%20Bank-106%20Questions-orange.svg)](#key-capabilities)
 [![Live Labs](https://img.shields.io/badge/CTF%20Labs-18%20Live%20Labs-red.svg)](#key-capabilities)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![Zero Dependencies](https://img.shields.io/badge/Backend-Python%20%2B%20SQLite3-teal.svg)](#quick-start)
@@ -48,8 +48,8 @@ python scripts/build_upgraded_curriculum.py
   - **Basic Track:** **Start Here: Zero-to-Hero Beginner Guide** (Restaurant HTTP analogy, HTML/JS/SQL basics, terminal/curl, plain-English glossary), Intro, Ch 1–5, Ch 15, Master Vulnerability Index
   - **Intermediate Track:** Ch 6–13 (Auth, Sessions, IDOR, SQLi, CMDi, Path Traversal, XXE, SSRF, Logic, XSS, CSRF, CORS), Ch 20
   - **Advanced Track:** Ch 14 (Burp Automation), Ch 16–19 (Native Memory, Architecture, App Servers, Source Code Review), Ch 21 (13-Phase Methodology), **Module 23: Real-World CVE Case Studies (2024–2026)**, **Module 24: Extended & Modern Web Vulnerabilities (Low → Critical)**
-- **75 Technical Sections** with deep-dive rewrites across Ch 13–21, **Nmap Basic-to-Advanced guide** (Ch 20), real HTTP requests, vulnerable vs. fixed code, interview Q&A, 2024–2026 CVE root-cause analyses, and 24 extended modern vulnerability classes (0 boilerplate templates)
-- **116 Topics & 460 Subtopics** syllabus map + **46 Quick Cheat-Sheet Entries** + **100 Assessment Questions**
+- **75 Technical Sections** with deep-dive rewrites across Ch 13–21, **Nmap Basic-to-Advanced** & **Kali Linux Essential Commands / Pentesting CLI Cheatsheet** (Ch 20), real HTTP requests, vulnerable vs. fixed code, interview Q&A, 2024–2026 CVE root-cause analyses, and 24 extended modern vulnerability classes (0 boilerplate templates)
+- **116 Topics & 460 Subtopics** syllabus map + **46 Quick Cheat-Sheet Entries** + **106 Assessment Questions**
 
 ---
 

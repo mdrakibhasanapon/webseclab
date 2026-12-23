@@ -3114,11 +3114,11 @@
     "id": "ch20",
     "number": 20,
     "title": "Chapter 20: A Web Application Hacker\u2019s Toolkit",
-    "subtitle": "Proxies, Scanners, Fuzzers & Custom Automation Tools",
+    "subtitle": "Kali Linux CLI, Proxies, Nmap, Scanners, Fuzzers & Automation Tools",
     "icon": "tool",
     "category": "Code Review & Tooling",
-    "readingTime": "25 min",
-    "overview": "Assemble the modern web penetration tester's toolkit: Burp Suite Pro, OWASP ZAP, browser developer tools, standalone fuzzers (ffuf, dirsearch, gobuster), exploitation frameworks (sqlmap, commix), and custom Python scripting.",
+    "readingTime": "35 min",
+    "overview": "Assemble the modern web penetration tester's toolkit on Kali Linux: core Linux CLI & networking commands, Nmap, standalone fuzzers (gobuster, feroxbuster, ffuf), web scanners (nikto, nuclei, wpscan), exploitation & hash tools (sqlmap, hydra, hashcat, john), and custom Python automation.",
     "sections": [
       {
         "id": "ch20-toolkit",
@@ -3145,6 +3145,15 @@
           "Always combine `-p` + `-sV` + `--script http-title,http-headers` for fast, clean authorized web recon.",
           "Never scan any target without explicit permission \u2014 practice on `127.0.0.1` or your own lab.",
           "Save every engagement scan with `-oA <name>` so you can review or parse XML results later."
+        ]
+      },
+      {
+        "id": "ch20-kali-linux-guide",
+        "title": "Kali Linux Essential Commands & Web Pentesting CLI Cheatsheet",
+        "content": "\n> **Authorized Use Only:** Every command below must be run strictly against your own lab (for example `127.0.0.1:8080`), local VMs, or targets where you have written permission.\n\n### 1. Core Kali Linux System, Files & Network Commands\n| Command | Plain-English Purpose |\n|:---|:---|\n| `pwd` / `ls -la` / `cd dir` | Print current path, list all files (including hidden `.env`), or change folder |\n| `cat file` / `head -n 20` / `tail -f log` | Read a file, show top 20 lines, or watch live log output |\n| `grep -rn \"SECRET\" .` | Search recursively inside every file in current directory for matching text |\n| `find / -name \"*.env\" 2>/dev/null` | Search filesystem for `.env` files while hiding permission errors |\n| `chmod +x script.sh` / `chown user:group file` | Make a script executable or change file owner |\n| `tar -xzf file.tar.gz` / `unzip file.zip` | Extract compressed `.tar.gz` or `.zip` archives |\n| `whoami` / `id` / `sudo -l` / `uname -a` | Check current OS user, groups, allowed `sudo` rules, and kernel version |\n| `ip a` / `ss -tulpn` / `ps aux` | Show network interfaces/IPs, listening TCP/UDP ports, and running processes |\n| `python3 -m http.server 8000` | Start an instant temporary HTTP file server on port `8000` |\n| `nc -lvnp 4444` | Start a Netcat TCP listener on port `4444` (lab connection debugging) |\n| `nc -nv 127.0.0.1 8080` | Connect directly to a port to inspect raw HTTP/service banners |\n| `curl -sI http://127.0.0.1:8080` | Fetch HTTP response headers cleanly without body clutter |\n| `ssh user@host` / `scp file user@host:/tmp/` | Secure remote shell login and encrypted file copy |\n\n### 2. Essential Kali Linux Wordlists Setup\n```bash\n# Install SecLists (standard web fuzzing & password lists on Kali)\nsudo apt update && sudo apt install -y seclists\n\n# Unzip rockyou.txt password wordlist (first-time setup on Kali)\nsudo gzip -d /usr/share/wordlists/rockyou.txt.gz\n\n# Common wordlist paths used in almost every pentest\n/usr/share/wordlists/dirb/common.txt\n/usr/share/seclists/Discovery/Web-Content/raft-medium-directories.txt\n/usr/share/seclists/Passwords/Leaked-Databases/rockyou.txt\n```\n\n### 3. Directory Brute-Forcing, Recon & Web Scanners\n```bash\n# 1) Gobuster: Fast directory & extension discovery\ngobuster dir -u http://127.0.0.1:8080 -w /usr/share/wordlists/dirb/common.txt -x php,txt,bak -t 30\n\n# 2) Feroxbuster: Recursive directory scanning with auto-tuning\nferoxbuster -u http://127.0.0.1:8080 -w /usr/share/wordlists/dirb/common.txt -x php,env,js --depth 2\n\n# 3) FFuf: Directory & API parameter fuzzing (filter status codes)\nffuf -u http://127.0.0.1:8080/FUZZ -w /usr/share/wordlists/dirb/common.txt -mc 200,301,302,403\n\n# 4) Subdomain + Live HTTP Probing pipeline (Subfinder -> httpx)\nsubfinder -d example.local -silent | httpx -silent -status-code -title -tech-detect\n\n# 5) Nikto: Classic web server & exposed config scanner\nnikto -h http://127.0.0.1:8080\n\n# 6) Nuclei: Fast template-based CVE & misconfiguration scanner\nnuclei -u http://127.0.0.1:8080 -severity critical,high,medium\n\n# 7) WPScan: WordPress user, plugin, and backup enumeration\nwpscan --url http://target.local --enumerate u,vp,cb\n```\n\n### 4. SQLi, Login Fuzzing & Hash Cracking (`sqlmap`, `hydra`, `hashcat`, `john`)\n```bash\n# SQLMap: Test a GET parameter in authorized lab (auto-answer prompts with --batch)\nsqlmap -u \"http://127.0.0.1:8080/item?id=1\" --batch --dbs\n\n# SQLMap: Replay an exact raw HTTP request saved from Burp Suite ('Copy to file')\nsqlmap -r request.txt --batch --tables\nsqlmap -r request.txt -T users --dump --batch\n\n# Hydra: Dictionary test on HTTP POST login form\nhydra -l admin -P /usr/share/wordlists/rockyou.txt 127.0.0.1 http-post-form \"/login:username=^USER^&password=^PASS^:Invalid\"\n\n# Hashcat: Crack MD5 (-m 0) or HS256 JWT tokens (-m 16500)\nhashcat -m 0 hashes.txt /usr/share/wordlists/rockyou.txt\nhashcat -m 16500 jwt.txt /usr/share/wordlists/rockyou.txt\n\n# John the Ripper: Crack password hashes and view cracked results\njohn --wordlist=/usr/share/wordlists/rockyou.txt hashes.txt\njohn --show hashes.txt\n```\n",
+        "keyTakeaways": [
+          "Practice `grep`, `find`, `ss -tulpn`, `curl`, and `nc` daily — core Linux fluency speeds up every security audit.",
+          "Save raw Burp requests to `request.txt` and pass `-r request.txt` to `sqlmap` for complex headers, JSON bodies, or cookies."
         ]
       }
     ],
@@ -3213,6 +3222,32 @@
         "correctIndex": 1,
         "explanation": "`filtered` indicates packets were dropped or blocked by a firewall/filter, whereas `closed` means the host actively responded that no service is listening.",
         "difficulty": "Easy"
+      },
+      {
+        "id": "q-ch20-kali-1",
+        "question": "Which Kali Linux command replays a raw HTTP request saved from Burp Suite to test for SQL injection?",
+        "options": [
+          "`nikto -r request.txt`",
+          "`sqlmap -r request.txt --batch`",
+          "`hydra -r request.txt`",
+          "`gobuster -r request.txt`"
+        ],
+        "correctIndex": 1,
+        "explanation": "Saving an intercepted HTTP request from Burp Suite (`Copy to file`) and running `sqlmap -r request.txt` lets sqlmap test POST JSON bodies, custom headers, and session cookies automatically.",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "q-ch20-kali-2",
+        "question": "Which Hashcat mode number (`-m`) is used to audit/crack weak HMAC secrets in HS256 JWT tokens on Kali Linux?",
+        "options": [
+          "`-m 0`",
+          "`-m 16500`",
+          "`-m 1000`",
+          "`-m 22000`"
+        ],
+        "correctIndex": 1,
+        "explanation": "Hashcat mode `16500` targets JSON Web Tokens (JWT) using HS256/HS384/HS512, whereas `0` is raw MD5 and `1000` is NTLM.",
+        "difficulty": "Medium"
       }
     ],
     "level": "Intermediate",
@@ -3253,6 +3288,15 @@
         ]
       },
       {
+        "title": "Kali Linux CLI & Security Tools",
+        "subtopics": [
+          "Core File, Process & Network CLI (grep, find, ss, nc)",
+          "Gobuster, Feroxbuster, FFuf & SecLists Wordlists",
+          "Subfinder + httpx, Nikto, Nuclei & WPScan",
+          "SQLMap, Hydra, Hashcat & John the Ripper"
+        ]
+      },
+      {
         "title": "Summary & Review",
         "subtopics": [
           "Summary"
@@ -3283,6 +3327,30 @@
         "probe": "Certificate & cipher check",
         "payload": "nmap -p 443 --script ssl-cert,ssl-enum-ciphers target.local",
         "defense": "Disable legacy TLS 1.0/1.1 and weak ciphers."
+      },
+      {
+        "title": "Gobuster / Feroxbuster",
+        "probe": "Hidden web directories & backups",
+        "payload": "gobuster dir -u http://127.0.0.1:8080 -w /usr/share/wordlists/dirb/common.txt -x php,txt,bak",
+        "defense": "Remove .bak/.env files and disable directory indexing."
+      },
+      {
+        "title": "SQLMap (Burp Request)",
+        "probe": "Verify SQLi on POST/headers",
+        "payload": "sqlmap -r request.txt --batch --tables",
+        "defense": "Use parameterized queries everywhere."
+      },
+      {
+        "title": "Hashcat JWT & Hydra",
+        "probe": "Audit weak JWT secrets / login throttles",
+        "payload": "hashcat -m 16500 jwt.txt /usr/share/wordlists/rockyou.txt",
+        "defense": "Use >=256-bit random JWT secrets and per-account rate limiting."
+      },
+      {
+        "title": "Netcat & Recon Pipeline",
+        "probe": "Listening ports / live subdomains",
+        "payload": "ss -tulpn | nc -nv 127.0.0.1 8080 | subfinder -d target.local | httpx -silent",
+        "defense": "Restrict internal services to localhost/private subnets."
       }
     ]
   },
