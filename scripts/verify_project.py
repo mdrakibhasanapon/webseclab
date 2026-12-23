@@ -121,7 +121,7 @@ def check_e2e_server(client_tasks):
 
     try:
         health = get("/api/health")
-        assert health["mode"] == "live-lab" and len(health["labs"]) == 17
+        assert health["mode"] == "live-lab" and len(health["labs"]) == 18
 
         # Core lab smoke tests across all 17 endpoints
         assert post("/api/lab/sqli", {"scenario": "login", "difficulty": "easy", "input": "admin' -- "})["exploited"]
@@ -151,6 +151,16 @@ def check_e2e_server(client_tasks):
         })
         assert c4["exploited"] and "FLAG{chainbox_root_ssrf_mastery}" in c4["output"]
 
+        # Lab 18: WordPress Security Lab checks
+        assert "wp_admin_alex" in post("/api/lab/wp", {"scenario": "enum", "difficulty": "easy", "target": "/?author=1"})["output"]
+        assert post("/api/lab/wp", {"scenario": "enum", "difficulty": "hard", "target": "/wp-json/wp/v2/users"})["flag"] == "FLAG{wp_hard_rest_users_leaked}"
+        assert post("/api/lab/wp", {"scenario": "xmlrpc", "difficulty": "hard", "body": "<methodName>system.multicall</methodName>wp_admin_alex Summer2026!"})["flag"] == "FLAG{wp_xmlrpc_multicall_pwned}"
+        assert "FLAG{wp_config_backup_leaked}" in post("/api/lab/wp", {"scenario": "exposure", "difficulty": "easy", "target": "/wp-config.php.bak"})["output"]
+        assert "FLAG{wp_hard_debug_log_exposed}" in post("/api/lab/wp", {"scenario": "exposure", "difficulty": "hard", "target": "/wp-content/debug.log"})["output"]
+        assert post("/api/lab/wp", {"scenario": "plugin", "difficulty": "easy", "target": "action=wp_export_users"})["flag"] == "FLAG{wp_plugin_broken_access}"
+        assert post("/api/lab/wp", {"scenario": "plugin", "difficulty": "hard", "target": "action=wp_export_users&nonce=wp_nonce_public_112"})["flag"] == "FLAG{wp_hard_missing_capability}"
+        assert post("/api/lab/wp", {"scenario": "plugin", "difficulty": "patched", "target": "action=wp_export_users"})["status"] == 403
+
         # Verify every task answer against server + client offline hash
         for task in server.LAB_TASKS:
             ans = task["accepted"][0]
@@ -162,7 +172,7 @@ def check_e2e_server(client_tasks):
             assert any(h["h"] == (h_ex if h["cs"] else h_lo) for h in ct["hashes"]), task["id"]
 
         assert post("/api/lab/task/submit", {"taskId": "sqli-1", "answer": "wrong"})["correct"] is False
-        print(f"[OK] Ephemeral E2E suite passed (all 17 labs + {len(server.LAB_TASKS)}/{len(server.LAB_TASKS)} tasks verified).")
+        print(f"[OK] Ephemeral E2E suite passed (all {len(health['labs'])} labs + {len(server.LAB_TASKS)}/{len(server.LAB_TASKS)} tasks verified).")
     finally:
         httpd.shutdown()
         httpd.server_close()

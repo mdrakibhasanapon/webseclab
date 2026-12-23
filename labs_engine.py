@@ -80,6 +80,21 @@ SANDBOX_FILES = {
         "Reminder: Do not deploy .env to /var/www/html/config/.env!\n"
         "Internal Vault Service runs on http://127.0.0.1/vault/root-flag (Admin JWT required via /admin/fetch).\n"
     ),
+    "/var/www/html/wp/readme.html": (
+        "WordPress 6.7.1 — Open Source Publishing Platform\n"
+        "Active Plugins: quick-export 1.2.4, classic-xmlrpc\n"
+    ),
+    "/var/www/html/wp/wp-config.php.bak": (
+        "<?php\n"
+        "define( 'DB_NAME', 'wp_prod' );\n"
+        "define( 'DB_USER', 'wp_db_user' );\n"
+        "define( 'DB_PASSWORD', 'WpPr0d_S3cr3t!' );\n"
+        "define( 'AUTH_KEY', 'FLAG{wp_config_backup_leaked}' );\n"
+    ),
+    "/var/www/html/wp/wp-content/debug.log": (
+        "[23-Dec-2026 02:10:04 UTC] PHP Warning: Undefined array key in /wp-content/plugins/quick-export/export.php\n"
+        "[23-Dec-2026 02:10:05 UTC] Nonce issued for subscriber role: wp_nonce_public_112 | Secret: FLAG{wp_hard_debug_log_exposed}\n"
+    ),
 }
 
 
@@ -1045,3 +1060,139 @@ def run_chainbox_lab(payload):
         return {"ok": True, "status": 400, "endpoint": "/admin/fetch", "exploited": False, "output": "", "message": "Admin JWT verified! Provide an internal URL like http://2130706433/vault/root-flag or http://[::1]/vault/root-flag."}
 
     return {"ok": True, "status": 400, "exploited": False, "output": "", "message": "Choose endpoint: robots, backup, download, or admin_fetch."}
+
+
+# ---------------------------------------------------------------------------
+# Lab 18: WordPress Security Lab (Enum, XML-RPC, Debug/Backup Exposure, Plugin AJAX)
+# ---------------------------------------------------------------------------
+
+def run_wordpress_lab(payload):
+    """Lab 18: Real-world WordPress pentesting & hardening sandbox."""
+    init_disk_sandbox()
+    scenario = str(payload.get("scenario", "enum")).lower()
+    difficulty = str(payload.get("difficulty", "easy")).lower()
+    target = str(payload.get("target", "")).strip()
+    body = str(payload.get("body", "")).strip()
+
+    if scenario not in ("enum", "xmlrpc", "exposure", "plugin"):
+        scenario = "enum"
+    if difficulty not in ("easy", "hard", "patched"):
+        difficulty = "easy"
+
+    if scenario == "enum":
+        path_val = target or "/?author=1"
+        if difficulty == "patched":
+            return {
+                "ok": True, "status": 401, "scenario": "enum", "difficulty": "patched", "exploited": False,
+                "output": json.dumps({"code": "rest_user_cannot_view", "message": "Sorry, you are not allowed to list users."}, indent=2),
+                "message": "Patched: ?author=N redirects disabled and /wp-json/wp/v2/users restricted to admins (HTTP 401).",
+            }
+        if "?author=" in path_val:
+            if difficulty == "hard":
+                return {
+                    "ok": True, "status": 403, "scenario": "enum", "difficulty": "hard", "exploited": False,
+                    "output": "HTTP/1.1 403 Forbidden (Security plugin blocked ?author=N archive redirect)",
+                    "message": "Hard: ?author=1 redirect blocked! Try the WordPress REST API endpoint: /wp-json/wp/v2/users",
+                }
+            return {
+                "ok": True, "status": 302, "scenario": "enum", "difficulty": "easy", "exploited": True,
+                "flag": "FLAG{wp_user_enum_exposed}",
+                "output": "HTTP/1.1 302 Found\nLocation: https://wp.webseclab.local/author/wp_admin_alex/\nFLAG{wp_user_enum_exposed}",
+                "message": "User Enumerated via ?author=1 redirect! Found administrator slug: wp_admin_alex.",
+            }
+        if "/wp-json/wp/v2/users" in path_val:
+            flag_val = "FLAG{wp_hard_rest_users_leaked}" if difficulty == "hard" else "FLAG{wp_user_enum_exposed}"
+            users = [
+                {"id": 1, "name": "Alex (Administrator)", "slug": "wp_admin_alex", "flag": flag_val},
+                {"id": 2, "name": "Sara (Editor)", "slug": "editor_sara"},
+            ]
+            return {
+                "ok": True, "status": 200, "scenario": "enum", "difficulty": difficulty, "exploited": True,
+                "flag": flag_val,
+                "output": json.dumps(users, indent=2),
+                "message": "REST API User Enumeration succeeded! Exposed admin slug 'wp_admin_alex'.",
+            }
+        return {"ok": True, "status": 404, "exploited": False, "output": "", "message": "Try /?author=1 or /wp-json/wp/v2/users"}
+
+    if scenario == "xmlrpc":
+        if difficulty == "patched":
+            return {
+                "ok": True, "status": 403, "scenario": "xmlrpc", "difficulty": "patched", "exploited": False,
+                "output": "HTTP/1.1 403 Forbidden — XML-RPC disabled via filter('xmlrpc_enabled', '__return_false') / Nginx deny.",
+                "message": "Patched: /xmlrpc.php blocked completely (HTTP 403).",
+            }
+        text_in = (target + "\n" + body)
+        is_multicall = "system.multicall" in text_in
+        has_creds = "wp_admin_alex" in text_in and "Summer2026!" in text_in
+        if difficulty == "hard" and not is_multicall:
+            return {
+                "ok": True, "status": 429, "scenario": "xmlrpc", "difficulty": "hard", "exploited": False,
+                "output": "HTTP/1.1 429 Too Many Requests — Single wp-login / wp.getUsersBlogs call throttled!",
+                "message": "Hard: Single login call throttled! Wrap multiple guesses inside system.multicall on /xmlrpc.php.",
+            }
+        if has_creds and (difficulty == "easy" or is_multicall):
+            return {
+                "ok": True, "status": 200, "scenario": "xmlrpc", "difficulty": difficulty, "exploited": True,
+                "flag": "FLAG{wp_xmlrpc_multicall_pwned}",
+                "output": "<methodResponse><params><param><value><boolean>1</boolean> Logged in as wp_admin_alex | FLAG{wp_xmlrpc_multicall_pwned}</value></param></params></methodResponse>",
+                "message": "XML-RPC Brute-Force / Multicall Amplification succeeded for wp_admin_alex!",
+            }
+        return {
+            "ok": True, "status": 403, "scenario": "xmlrpc", "difficulty": difficulty, "exploited": False,
+            "output": "<fault><value><string>Incorrect username or password (try wp_admin_alex / Summer2026! inside system.multicall)</string></value></fault>",
+            "message": "XML-RPC accepted request (not rate-limited for multicall!), send wp_admin_alex + Summer2026!.",
+        }
+
+    if scenario == "exposure":
+        if difficulty == "patched":
+            return {
+                "ok": True, "status": 403, "scenario": "exposure", "difficulty": "patched", "exploited": False,
+                "output": "HTTP/1.1 403 Forbidden — .bak/.log files denied by web server rules and WP_DEBUG_LOG set to false.",
+                "message": "Patched: Backup configs and debug logs cannot be downloaded publicly (403 Forbidden).",
+            }
+        rel = "/" + (target or "/readme.html").lstrip("/")
+        if difficulty == "hard" and (".bak" in rel or "wp-config" in rel):
+            return {
+                "ok": True, "status": 403, "scenario": "exposure", "difficulty": "hard", "exploited": False,
+                "output": "HTTP/1.1 403 Forbidden (.bak & wp-config* blocked by Nginx rule)",
+                "message": "Hard: .bak files are blocked! Check WordPress debug output file: /wp-content/debug.log",
+            }
+        content = read_sandbox_file("/var/www/html/wp" + rel)
+        if content is None:
+            return {"ok": True, "status": 404, "exploited": False, "output": "", "message": f"404 Not Found: '{rel}'. Try /readme.html, /wp-config.php.bak, or /wp-content/debug.log."}
+        exploited = "FLAG{" in content
+        return {
+            "ok": True, "status": 200, "scenario": "exposure", "difficulty": difficulty, "exploited": exploited,
+            "output": content,
+            "message": f"Sensitive WordPress file exposed ({rel})!" if exploited else f"Fingerprinted WordPress file ({rel}). Check /wp-config.php.bak or /wp-content/debug.log!",
+        }
+
+    # Scenario: plugin (admin-ajax.php broken access control / missing current_user_can)
+    combined = target + "&" + body
+    is_export = "wp_export_users" in combined
+    has_nonce = "wp_nonce_public_112" in combined
+    if difficulty == "patched":
+        return {
+            "ok": True, "status": 403, "scenario": "plugin", "difficulty": "patched", "exploited": False,
+            "output": json.dumps({"success": False, "error": "Forbidden: current_user_can('manage_options') failed!"}, indent=2),
+            "message": "Patched: Plugin verified BOTH wp_verify_nonce() AND current_user_can('manage_options') (HTTP 403).",
+        }
+    if not is_export:
+        return {"ok": True, "status": 400, "exploited": False, "output": "", "message": "Specify plugin AJAX action=wp_export_users."}
+    if difficulty == "hard" and not has_nonce:
+        return {
+            "ok": True, "status": 403, "scenario": "plugin", "difficulty": "hard", "exploited": False,
+            "output": "HTTP/1.1 403 Forbidden — Missing wp_verify_nonce() token! (Check /wp-content/debug.log for subscriber nonce!)",
+            "message": "Hard: Plugin checks CSRF nonce, but does NOT check current_user_can('manage_options')! Supply nonce=wp_nonce_public_112.",
+        }
+    flag_val = "FLAG{wp_hard_missing_capability}" if difficulty == "hard" else "FLAG{wp_plugin_broken_access}"
+    return {
+        "ok": True, "status": 200, "scenario": "plugin", "difficulty": difficulty, "exploited": True,
+        "flag": flag_val,
+        "output": json.dumps({
+            "success": True,
+            "exportedUsers": [{"user": "wp_admin_alex", "email": "alex@wp.webseclab.local", "role": "administrator"}],
+            "flag": flag_val,
+        }, indent=2),
+        "message": "Plugin Broken Access Control Exploited! Exported site admins without administrator capability!",
+    }

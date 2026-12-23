@@ -2,10 +2,10 @@
 ### Interactive Web Security Labs, OWASP Top 10 & AppSec Academy *(Basic → Advanced)*
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Modules](https://img.shields.io/badge/Modules-26%20Modules-blueviolet.svg)](#complete-curriculum-coverage)
+[![Modules](https://img.shields.io/badge/Modules-27%20Modules-blueviolet.svg)](#complete-curriculum-coverage)
 [![Sections](https://img.shields.io/badge/Technical%20Sections-75%20Hand--Written-success.svg)](#complete-curriculum-coverage)
-[![Quiz Bank](https://img.shields.io/badge/Quiz%20Bank-100%20Questions-orange.svg)](#key-capabilities)
-[![Live Labs](https://img.shields.io/badge/CTF%20Labs-17%20Live%20Labs-red.svg)](#key-capabilities)
+[![Quiz Bank](https://img.shields.io/badge/Quiz%20Bank-104%20Questions-orange.svg)](#key-capabilities)
+[![Live Labs](https://img.shields.io/badge/CTF%20Labs-18%20Live%20Labs-red.svg)](#key-capabilities)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![Zero Dependencies](https://img.shields.io/badge/Backend-Python%20%2B%20SQLite3-teal.svg)](#quick-start)
 
@@ -73,7 +73,8 @@ python scripts/build_upgraded_curriculum.py
   15. **Prototype Pollution (`/api/lab/proto`):** Recursive merge polluting `__proto__` and `constructor.prototype`.
   16. **OAuth 2.0 / OIDC (`/api/lab/oauth`):** Open `redirect_uri`, empty `state` Login CSRF, prefix bypass, PKCE.
   17. **CorpVault Full Chained CTF Box (`/api/lab/chainbox`):** Recon (`/robots.txt`) → `/backup` → LFI (`.env`) → HS256 JWT Forge → SSRF Root Flag.
-  * **81 Dynamic TryHackMe-Style Room Tasks (6,225 pts):** Questions dynamically filter to match the currently selected `Scenario` / `Context` / `Action` × `Difficulty` pair (including `Patched` verification checks across every lab) — with server-side SHA-256 verification (`/api/lab/task/submit`) and zero plaintext flags/passwords in client JS!
+  18. **WordPress Security Lab (`/api/lab/wp`):** User enumeration (`/?author=1`, `/wp-json/wp/v2/users`), `xmlrpc.php` `system.multicall` brute force, `wp-config.php.bak` & `debug.log` leaks, and plugin `admin-ajax.php` missing `current_user_can()` checks.
+  * **89 Dynamic TryHackMe-Style Room Tasks (6,900 pts):** Questions dynamically filter to match the currently selected `Scenario` / `Context` / `Action` × `Difficulty` pair (including `Patched` verification checks across every lab) — with server-side SHA-256 verification (`/api/lab/task/submit`) and zero plaintext flags/passwords in client JS!
 * **Guided Hints & cURL Commands:** Progressive `Hint 1 -> Hint 2 -> Solution` controls plus ready-to-copy `curl` commands for practicing with Burp Suite.
 * **Built-in Decoder / Encoder & JWT Inspector:** URL, Double-URL, Base64, Hex, and HTML entity encode/decode with chaining, plus local JWT decoding and security checks (`alg: none`, missing `exp`, sensitive claims).
 * **Real Timed Grand Exam:** Choose **25 (15 min)**, **45 (30 min)**, or **60 (45 min)** questions from the 100-question bank with live countdown timer, chapter-wise accuracy breakdown, full answer review, and downloadable HTML certificate (80%+).
@@ -103,7 +104,7 @@ Contributions are welcome! Anyone can contribute new sandboxed labs, study notes
    ```bash
    python scripts/sync_tasks.py
    ```
-4. Verify syntax, secret safety, and all 17 labs + 81 task verifiers before opening a PR:
+4. Verify syntax, secret safety, and all 18 labs + 89 task verifiers before opening a PR:
    ```bash
    python scripts/verify_project.py
    ```

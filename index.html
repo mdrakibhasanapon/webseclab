@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>WebSecLab — Interactive Web Security Labs, OWASP &amp; AppSec Academy</title>
-  <meta name="description" content="WebSecLab: Learn web application security from zero to advanced with 26 structured modules, 81 TryHackMe-style tasks across 17 hands-on labs, OWASP Top 10, CVEs, and timed exams.">
+  <meta name="description" content="WebSecLab: Learn web application security from zero to advanced with 27 structured modules, 89 TryHackMe-style tasks across 18 hands-on labs, OWASP Top 10, CVEs, and timed exams.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
   <link rel="stylesheet" href="css/styles.css?v=12">
   <!-- Google Fonts: Inter & JetBrains Mono -->
@@ -44,15 +44,15 @@
       <div class="stats-badges">
         <div class="stat-item" title="Room Tasks Solved">
           <i data-lucide="flag" style="width: 15px; color: var(--accent-danger);"></i>
-          <span id="statFlags">0/81</span>
+          <span id="statFlags">0/89</span>
         </div>
         <div class="stat-item" title="Completed Modules">
           <i data-lucide="check-circle-2" style="width: 15px; color: var(--accent);"></i>
-          <span id="statCompleted">0/26</span>
+          <span id="statCompleted">0/27</span>
         </div>
         <div class="stat-item" title="Quizzes Passed">
           <i data-lucide="award" style="width: 15px; color: var(--accent-warning);"></i>
-          <span id="statQuizzes">0/26</span>
+          <span id="statQuizzes">0/27</span>
         </div>
       </div>
     </div>
@@ -96,7 +96,7 @@
 
         <label class="filter-label" for="categoryFilterSelect">Category</label>
         <select class="sidebar-select" id="categoryFilterSelect" aria-label="Filter by category">
-          <option value="all">All Modules (26)</option>
+          <option value="all">All Modules (27)</option>
           <option value="Orientation">Orientation</option>
           <option value="Fundamentals">Fundamentals</option>
           <option value="Reconnaissance">Reconnaissance</option>
@@ -109,6 +109,7 @@
           <option value="Tooling & Methodology">Automation / Intruder</option>
           <option value="Information Disclosure">Information Disclosure</option>
           <option value="Native Code & Architecture">Native &amp; Architecture</option>
+          <option value="CMS & WordPress Security">CMS &amp; WordPress</option>
           <option value="Code Review & Tooling">Code Review &amp; Tooling</option>
           <option value="Methodology & Review">Methodology, CVEs &amp; Ext</option>
         </select>
@@ -214,7 +215,7 @@
           <div class="lab-mode-banner" id="labModeBanner" role="status" aria-live="polite">
             <div>
               <strong id="labModeTitle">Checking local lab backend...</strong>
-              <p id="labModeDesc">Run <code>python server.py</code> to enable all 17 real SQLite, disk-sandbox &amp; local HTTP lab APIs (usable with curl / Burp Suite).</p>
+              <p id="labModeDesc">Run <code>python server.py</code> to enable all 18 real SQLite, disk-sandbox &amp; local HTTP lab APIs (usable with curl / Burp Suite).</p>
             </div>
             <span class="lab-status-pill pill-neutral" id="labModeBadge">Detecting...</span>
           </div>
@@ -226,10 +227,10 @@
             <div class="flag-head" style="margin-bottom:0.6rem;">
               <div>
                 <h3><i data-lucide="trophy" style="width: 18px; color: var(--accent-warning);"></i> Hands-On Rooms Scoreboard</h3>
-                <p>Complete every difficulty level &amp; scenario across all 17 labs to earn all <strong>6,225 pts</strong>!</p>
+                <p>Complete every difficulty level &amp; scenario across all 18 labs to earn all <strong>6,900 pts</strong>!</p>
               </div>
               <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
-                <div class="flag-score-pill" id="flagScorePill">0/81 Tasks • 0 pts</div>
+                <div class="flag-score-pill" id="flagScorePill">0/89 Tasks • 0 pts</div>
                 <button class="btn-ghost-danger" id="resetFlagsBtn" type="button" title="Reset lab task progress only">Reset Tasks</button>
               </div>
             </div>
@@ -238,7 +239,7 @@
             </div>
             <div class="lab-focus-bar" style="border-top:none;padding-top:0.65rem;margin-top:0.25rem;">
               <div class="flag-chips-grid" id="flagChipsGrid" style="margin-top:0;"></div>
-              <button class="btn-secondary" id="showAllLabsBtn" type="button" style="font-size:0.75rem;padding:0.25rem 0.65rem;">Show All 17 Labs</button>
+              <button class="btn-secondary" id="showAllLabsBtn" type="button" style="font-size:0.75rem;padding:0.25rem 0.65rem;">Show All 18 Labs</button>
             </div>
           </div>
 
@@ -946,7 +947,7 @@
   </div>
 
   <!-- Scripts -->
-  <script src="js/curriculum.js?v=22"></script>
-  <script src="js/app.js?v=22"></script>
+  <script src="js/curriculum.js?v=23"></script>
+  <script src="js/app.js?v=23"></script>
 </body>
 </html>

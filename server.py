@@ -649,6 +649,20 @@ LAB_FLAGS = {
         "points": 300,
         "accepted": ["FLAG{chainbox_user_env_leaked}", "FLAG{chainbox_root_ssrf_mastery}"],
     },
+    "wp": {
+        "flag": "FLAG{wp_plugin_broken_access}",
+        "title": "Lab 18: WordPress Security Lab",
+        "points": 200,
+        "accepted": [
+            "FLAG{wp_user_enum_exposed}",
+            "FLAG{wp_hard_rest_users_leaked}",
+            "FLAG{wp_xmlrpc_multicall_pwned}",
+            "FLAG{wp_config_backup_leaked}",
+            "FLAG{wp_hard_debug_log_exposed}",
+            "FLAG{wp_plugin_broken_access}",
+            "FLAG{wp_hard_missing_capability}",
+        ],
+    },
 }
 
 
@@ -1251,6 +1265,16 @@ LAB_TASKS = [
     {"id": "chain-2", "labId": "chainbox", "match": {"endpoint": ["backup"]}, "pts": 75, "q": "[Step 2 • Enumeration] Read /backup/notes.txt. Which hidden file path holds the JWT secret?", "placeholder": "/var/...", "hint": "Check the first line of /backup/notes.txt.", "accepted": ["/var/www/html/config/.env", "../config/.env", ".env"]},
     {"id": "chain-3", "labId": "chainbox", "match": {"endpoint": ["download"]}, "pts": 100, "q": "[Step 3 • LFI User Flag] Traverse /download to '../config/.env' and submit the USER_FLAG!", "placeholder": "FLAG{...}", "hint": "Endpoint=/download, File=../config/.env", "accepted": ["FLAG{chainbox_user_env_leaked}"]},
     {"id": "chain-4", "labId": "chainbox", "match": {"endpoint": ["admin_fetch"]}, "pts": 175, "q": "[Step 4 • JWT + SSRF Root Flag] Sign HS256 Admin JWT with CHAIN_JWT_SECRET, call /admin/fetch bypassing 127.0.0.1 filter to http://2130706433/vault/root-flag!", "placeholder": "FLAG{...}", "hint": "Use Decoder & JWT tab (HS256 secret=chain_hs256_master_2026, payload={\"sub\":\"admin\",\"role\":\"admin\"}) + url=http://2130706433/vault/root-flag.", "accepted": ["FLAG{chainbox_root_ssrf_mastery}"]},
+
+    # Lab 18: WordPress Security Lab
+    {"id": "wp-1", "labId": "wp", "match": {"scenario": ["enum"], "difficulty": ["easy"]}, "pts": 50, "q": "[WP Enum • Easy] Probe /?author=1 or /wp-json/wp/v2/users. What is the administrator username slug?", "placeholder": "wp_admin_...", "hint": "Run Target = /?author=1 on Easy.", "accepted": ["wp_admin_alex"]},
+    {"id": "wp-2", "labId": "wp", "match": {"scenario": ["enum"], "difficulty": ["hard"]}, "pts": 75, "q": "[WP Enum • Hard] ?author=1 redirect is blocked! Enumerate users via the WordPress REST API endpoint instead.", "placeholder": "FLAG{...}", "hint": "Set Target = /wp-json/wp/v2/users on Hard.", "accepted": ["FLAG{wp_hard_rest_users_leaked}"]},
+    {"id": "wp-3", "labId": "wp", "match": {"scenario": ["xmlrpc"], "difficulty": ["easy", "hard"]}, "pts": 100, "q": "[WP XML-RPC] Exploit /xmlrpc.php system.multicall for wp_admin_alex (password: Summer2026!) and submit the flag.", "placeholder": "FLAG{...}", "hint": "Include system.multicall, wp_admin_alex, and Summer2026! in Target/Body.", "accepted": ["FLAG{wp_xmlrpc_multicall_pwned}"]},
+    {"id": "wp-4", "labId": "wp", "match": {"scenario": ["exposure"], "difficulty": ["easy"]}, "pts": 75, "q": "[WP Config Leak • Easy] Read the exposed /wp-config.php.bak backup file and submit the AUTH_KEY flag.", "placeholder": "FLAG{...}", "hint": "Set Target = /wp-config.php.bak on Easy.", "accepted": ["FLAG{wp_config_backup_leaked}"]},
+    {"id": "wp-5", "labId": "wp", "match": {"scenario": ["exposure"], "difficulty": ["hard"]}, "pts": 100, "q": "[WP Debug Log • Hard] .bak files are blocked! Read /wp-content/debug.log to leak the subscriber nonce and flag.", "placeholder": "FLAG{...}", "hint": "Set Target = /wp-content/debug.log on Hard.", "accepted": ["FLAG{wp_hard_debug_log_exposed}"]},
+    {"id": "wp-6", "labId": "wp", "match": {"scenario": ["plugin"], "difficulty": ["easy"]}, "pts": 100, "q": "[WP Plugin • Easy] Call unauthenticated admin-ajax.php with action=wp_export_users and submit the flag.", "placeholder": "FLAG{...}", "hint": "Enter action=wp_export_users in Target or Body.", "accepted": ["FLAG{wp_plugin_broken_access}"]},
+    {"id": "wp-7", "labId": "wp", "match": {"scenario": ["plugin"], "difficulty": ["hard"]}, "pts": 125, "q": "[WP Plugin • Hard] Nonce check is active, but capability check is missing! Replay subscriber nonce from debug.log with action=wp_export_users.", "placeholder": "FLAG{...}", "hint": "Include action=wp_export_users&nonce=wp_nonce_public_112.", "accepted": ["FLAG{wp_hard_missing_capability}"]},
+    {"id": "wp-patched", "labId": "wp", "match": {"scenario": ["enum", "xmlrpc", "exposure", "plugin"], "difficulty": ["patched"]}, "pts": 50, "q": "[WP Patched] Which WordPress PHP function verifies admin privilege (e.g. 'manage_options') alongside wp_verify_nonce()?", "placeholder": "wp_... or current_...", "hint": "Starts with current_user_...", "accepted": ["current_user_can", "current_user_can()"]},
 ]
 
 
@@ -1454,6 +1478,9 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             return self._send_json(res, status=res.get("status", 200))
         if parsed.path == "/api/lab/chainbox":
             res = labs_engine.run_chainbox_lab(payload)
+            return self._send_json(res, status=res.get("status", 200))
+        if parsed.path == "/api/lab/wp":
+            res = labs_engine.run_wordpress_lab(payload)
             return self._send_json(res, status=res.get("status", 200))
         if parsed.path == "/api/lab/flag":
             return self._send_json(check_flag(payload.get("flag", "")))
