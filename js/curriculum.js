@@ -4024,7 +4024,7 @@
     "title": "Module 25: WordPress Security & Pentesting",
     "subtitle": "User Enumeration, XML-RPC Multicall, Config Leaks & Plugin Access Control",
     "icon": "globe",
-    "category": "CMS & WordPress Security",
+    "category": "WordPress Security",
     "level": "Intermediate",
     "readingTime": "30 min",
     "overview": "Learn how real-world attackers audit WordPress websites from start to finish: enumerating hidden admin usernames, bypassing login rate limits with xmlrpc.php system.multicall, hunting leaked wp-config.php.bak / debug.log files, and exploiting broken capability checks in custom plugins.",
@@ -4049,7 +4049,7 @@
     "sections": [
       {
         "id": "wp-recon-enum",
-        "title": "1. WordPress Fingerprinting & User Enumeration (/?author=1 & REST API)",
+        "title": "WordPress Fingerprinting & User Enumeration (/?author=1 & REST API)",
         "content": "\n### Why WordPress Targets Fail Early During Recon\nWordPress powers over 40% of the web. Almost every security audit begins by identifying active plugin versions and valid administrator usernames:\n\n#### 1. Archive Author Redirect (`/?author=1` — Easy)\n* By default, sending `GET /?author=1` redirects (`HTTP 302`) to `/author/<username>/` (for example `/author/wp_admin_alex/`), instantly confirming the admin's login username!\n\n#### 2. REST API User Exposure (`/wp-json/wp/v2/users` — Hard)\n* Many security plugins block `/?author=1` (`HTTP 403`), **but forget the WordPress JSON REST API!**\n* Sending `GET /wp-json/wp/v2/users` returns a JSON array with every author's `id`, display `name`, and login `slug` (`\"slug\": \"wp_admin_alex\"`).\n\n#### 3. Safe Remediation & Automated Recon\n* Run `wpscan --url https://target.local --enumerate u,vp` on authorized engagements.\n* **Fix**: Disable `?author=` redirects AND filter `rest_endpoints` so `/wp-json/wp/v2/users` returns `HTTP 401` unless the caller is an authenticated admin.\n",
         "keyTakeaways": [
           "Always test `/wp-json/wp/v2/users` even if `/?author=1` redirects are blocked.",
@@ -4058,7 +4058,7 @@
       },
       {
         "id": "wp-xmlrpc-exposure",
-        "title": "2. XML-RPC Multicall Brute Force & Config / Debug File Leaks",
+        "title": "XML-RPC Multicall Brute Force & Config / Debug File Leaks",
         "content": "\n### Bypassing Login Limits & Reading Accidental Secrets\n\n#### 1. `xmlrpc.php` & `system.multicall` Amplification (Easy → Hard)\n* Even when `/wp-login.php` enforces strict per-request rate limiting (`HTTP 429`), WordPress ships `/xmlrpc.php` enabled by default on legacy installs.\n* Using **`system.multicall`**, an attacker packs **hundreds of `wp.getUsersBlogs` username/password guesses inside ONE single HTTP POST request**, completely bypassing simple login throttles!\n* **Fix**: Disable XML-RPC cleanly (`add_filter('xmlrpc_enabled', '__return_false')`) and block `/xmlrpc.php` with `403 Forbidden` in Nginx/Apache.\n\n#### 2. Backup Files & `debug.log` Exposure (Easy → Hard)\n* **Backup Files (`/wp-config.php.bak`, `wp-config.php~`)**: Leaving editor/backup copies of `wp-config.php` exposes raw database passwords and `AUTH_KEY` secrets because `.bak` files are served as plain text instead of executed by PHP!\n* **Debug Logs (`/wp-content/debug.log`)**: Enabling `define('WP_DEBUG_LOG', true)` during troubleshooting creates a publicly downloadable `/wp-content/debug.log` file containing PHP warnings, file paths, and even leaked session tokens or nonces!\n* **Fix**: Never leave `.bak`/`.swp` files inside webroot, block `.bak`/`.log` in Nginx/Apache (`403`), and set `WP_DEBUG_LOG` to `false` (or move outside webroot).\n",
         "keyTakeaways": [
           "One `xmlrpc.php` `system.multicall` request can test hundreds of passwords while evading `/wp-login.php` rate limits.",
@@ -4067,7 +4067,7 @@
       },
       {
         "id": "wp-plugin-hardening",
-        "title": "3. Vulnerable Plugins (`admin-ajax.php`): Nonce Check != Authorization!",
+        "title": "Vulnerable Plugins (`admin-ajax.php`): Nonce Check != Authorization!",
         "content": "\n### The #1 WordPress Plugin Vulnerability Pattern\nMost critical WordPress CVEs occur inside plugins/themes rather than WordPress core itself — especially inside AJAX handlers (`/wp-admin/admin-ajax.php?action=...`):\n\n#### 1. Unauthenticated AJAX Handler (`wp_ajax_nopriv_*` — Easy)\n* Developers accidentally register admin actions with `add_action('wp_ajax_nopriv_wp_export_users', ...)`, allowing anonymous visitors to trigger `action=wp_export_users` directly!\n\n#### 2. Checking Nonce Without `current_user_can()` (Hard)\n* Developers fix CSRF by calling `wp_verify_nonce($_POST['nonce'], ...)` — **but forget to check privileges!**\n* Any logged-in Subscriber (or leaked nonce found in `debug.log` or frontend HTML) passes `wp_verify_nonce()`! Without **`current_user_can('manage_options')`**, a low-privilege user exports every admin account!\n\n#### 3. Patched WordPress Plugin Checklist\n```php\n// SECURE WordPress admin AJAX handler:\nif ( ! wp_verify_nonce( $_POST['nonce'] ?? '', 'export_users_nonce' ) ) {\n    wp_send_json_error( 'Invalid nonce', 403 );\n}\nif ( ! current_user_can( 'manage_options' ) ) {\n    wp_send_json_error( 'Unauthorized capability', 403 );\n}\n```\n* Also always use `$wpdb->prepare()` for SQL queries inside plugins to prevent plugin SQLi!\n",
         "keyTakeaways": [
           "A WordPress nonce (`wp_verify_nonce`) ONLY stops CSRF — you MUST ALSO call `current_user_can('manage_options')` for authorization!",
